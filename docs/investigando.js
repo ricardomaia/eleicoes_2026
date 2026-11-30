@@ -1012,7 +1012,7 @@ function invCaso(c) {
       ${p.url ? `· <a href="${esc(p.url)}" rel="noopener">ver publicação</a>` : "· sem link disponível"}<br><span class="nota">${esc(p.papel)}</span></li>`).join("");
   const midia = A.video
     ? `<video class="inv-video" controls preload="none" poster="${base + A.capa}" src="${base + A.video}"></video>`
-    : A.imagens ? `<div class="inv-galeria">${A.imagens.map((f, i) => `<a href="${base + f}" target="_blank" rel="noopener"><img src="${base + f}" loading="lazy" alt="Imagem ${i + 1} de ${A.imagens.length} da publicação arquivada"></a>`).join("")}</div>` : "";
+    : A.imagens ? `<div class="inv-galeria${A.imagens.length === 1 ? " inv-galeria-uma" : ""}">${A.imagens.map((f, i) => `<a href="${base + f}" target="_blank" rel="noopener"><img src="${base + f}" loading="lazy" alt="Imagem ${i + 1} de ${A.imagens.length} da publicação arquivada"></a>`).join("")}</div>` : "";
   const refs = a => a.referencias ? a.referencias.map(g => `<div class="inv-refs"><b>${esc(g.grupo)}</b><ul>${g.itens.map(r =>
       `<li>${esc(r.texto)} <a href="${esc(r.url)}" rel="noopener">${esc(r.url.replace(/^https:\/\//, ""))}</a><br><span class="nota">${esc(r.resumo)}</span></li>`).join("")}</ul></div>`).join("") : "";
   const alegs = c.alegacoes.map((a, i) => `<li class="inv-aleg"><div class="inv-aleg-cab"><b>${i + 1}. ${esc(a.texto)}</b>${invPill(a.resultado)}</div>${invTexto(a.verificacao)}${(a.graficos || []).map(invFigura).join("")}${refs(a)}</li>`).join("");

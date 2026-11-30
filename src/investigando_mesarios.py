@@ -276,6 +276,8 @@ def _contagem_por_urna(arq: Path, dia: str) -> tuple[dict, dict, dict]:
     vistas: set[str] = set()
     votos: dict[str, int] = collections.Counter()
     habil: dict[str, int] = collections.Counter()
+    ja_votou: dict[str, int] = collections.Counter()
+    nao_encontrado: dict[str, int] = collections.Counter()
     secoes: dict[str, set[str]] = collections.defaultdict(set)
     for _, ll in partes(arq):
         for l in ll:
@@ -295,7 +297,11 @@ def _contagem_por_urna(arq: Path, dia: str) -> tuple[dict, dict, dict]:
                 votos[serie] += 1
             elif "Eleitor foi habilitado" in msg:
                 habil[serie] += 1
-    return votos, habil, secoes
+            elif "O eleitor identificado j" in msg and "votou" in msg:
+                ja_votou[serie] += 1  # "O eleitor identificado já votou": segunda tentativa recusada
+            elif "Eleitor n" in msg and "encontrado para o identificador" in msg:
+                nao_encontrado[serie] += 1  # número que não está na lista da seção
+    return votos, habil, secoes, ja_votou, nao_encontrado
 
 
 def votos(*pastas: Path) -> None:
@@ -309,7 +315,7 @@ def votos(*pastas: Path) -> None:
                 print("nome fora do padrão, ignorado:", arq.name)
                 continue
             t, uf, mun, zona, secao = m.groups()
-            v, h, s = _contagem_por_urna(arq, DIA[t])
+            v, h, s, jv, ne = _contagem_por_urna(arq, DIA[t])
             da_secao = [u for u in set(v) | set(h) if f"{int(secao):04d}" in s.get(u, set())]
             outras = [u for u in set(v) | set(h) if u not in da_secao]
             r = sec.loc[(uf.upper(), int(mun), int(zona), int(secao))]
@@ -317,6 +323,7 @@ def votos(*pastas: Path) -> None:
                              aptos_tse=int(r[f"aptos_{t}"]), comparecimento_tse=int(r[f"comp_{t}"]),
                              urnas_da_secao=" ".join(sorted(da_secao)), habilitados_log=sum(h[u] for u in da_secao),
                              votos_log=sum(v[u] for u in da_secao),
+                             recusas_ja_votou=sum(jv[u] for u in da_secao), recusas_nao_e_da_secao=sum(ne[u] for u in da_secao),
                              urnas_de_outras_secoes=" ".join(f"{u}(s{'/'.join(sorted(s[u]))}:{v[u]})" for u in sorted(outras))))
     df = pd.DataFrame(regs)
     df["votos_log_menos_comparecimento"] = df.votos_log - df.comparecimento_tse

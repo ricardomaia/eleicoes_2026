@@ -19,6 +19,103 @@ const INV_RESULTADOS = {
 
 const INV_CASOS = [
   {
+    id: "mesarios-titulos-repetidos",
+    titulo: "“11 mil mesários tinham IDs repetidos”: números de título repetidos nos logs das urnas",
+    registrado: "2026-11-30",
+    resultado: "enganoso",
+    resumo: "Um perfil de notícias publicou, com o título “Surge nova polêmica”, que uma análise da empresa Arvor Intelligence encontrou 11.585 números de título registrados como mesário em mais de uma seção, em seções que somam 4,39 milhões de votos, e cita o caso de um número registrado na Bahia e no Rio de Janeiro com 2 minutos e 42 segundos de intervalo. As contagens e os horários conferem com os logs das urnas. O que não se sustenta é a leitura de que são 11 mil pessoas em dois lugares ou de que os votos dessas seções estão em questão. O número que fica no log é o que foi digitado, e a urna aceita qualquer número com dígitos verificadores válidos. Nos 43 pares de seções de municípios diferentes, 24 têm no mesmo log outro mesário com número quase igual (um dígito a mais e outro a menos), inclusive o caso da Bahia; num par o número digitado nos dois lados é 000000000400. A votação dessas seções é igual à das vizinhas da mesma zona.",
+    publicacoes: [
+      { plataforma: "Instagram", autor: "QUÓRUM 24 | Notícias (@quorum.24)", url: "https://www.instagram.com/p/DgWQp38x2Bi/",
+        publicado: "2026-11-30T01:48:39Z", papel: "Publicação analisada: imagem com o título “Surge nova polêmica: empresa expõe que 11 mil mesários tinham IDs repetidos em secções que somam 4 milhões de votos” e legenda com os números do relatório. No arquivamento, 13 horas depois: 96.750 curtidas e 10.229 comentários." },
+      { plataforma: "Relatório", autor: "Arvor Intelligence (Arvor Tecnologia, São Paulo)", url: "https://brasil.arvor.co/auditoria_urnas_2026.html",
+        publicado: "2026-11-23T03:00:00Z", papel: "Fonte da publicação: página “Mesários e urnas em mais de uma seção”, publicada em 23/11 e atualizada em 25/11, com dois relatórios detalhados e planilhas. O próprio relatório diz que “a análise não atribui autoria, adulteração de dados ou voto a qualquer pessoa”. A hora da publicação não é informada; a data é a da página." },
+      { plataforma: "Justiça Eleitoral", autor: "Fato ou Boato (justicaeleitoral.jus.br)", url: "https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens/2026/repeticao-de-titulo-em-logs-de-urnas-nao-comprova-existencia-de-mesarios-virtuais",
+        publicado: "2026-11-23T23:09:00Z", papel: "Checagem citada pela publicação e pelo relatório: atribui as repetições a erro de digitação. Neste caso ela foi tratada como hipótese a testar nos logs, não como resposta." },
+    ],
+    arquivo: {
+      pasta: "investigando/arquivo/instagram_DgWQp38x2Bi/",
+      imagens: ["instagram_DgWQp38x2Bi_01.jpg"],
+      itens: [["Legenda da publicação", "legenda.txt"], ["Metadados", "metadados.json"], ["Checagem da Justiça Eleitoral (texto)", "checagem_justica_eleitoral_2026-11-23.txt"],
+        ["Página da Arvor (HTML)", "../arvor_auditoria_urnas_2026/pagina_auditoria_urnas_2026.html"], ["Relatório da Arvor sobre mesários (HTML)", "../arvor_auditoria_urnas_2026/relatorio_mesarios.html"],
+        ["Relatório da Arvor sobre urnas (HTML)", "../arvor_auditoria_urnas_2026/relatorio_urnas.html"], ["Planilhas da Arvor", "../arvor_auditoria_urnas_2026/"],
+        ["Os 43 pares de municípios diferentes: o que os logs mostram (CSV)", "evidencias/pares_entre_municipios.csv"],
+        ["Linhas dos logs com o número repetido, nos 43 pares", "evidencias/pares_entre_municipios_linhas_dos_logs.txt"],
+        ["Amostra de 600 seções (CSV)", "evidencias/amostra_600_secoes.csv"], ["Os 861 logs conferidos, com URL e SHA-256", "evidencias/logs_conferidos.csv"],
+        ["Hashes SHA-256", "SHA256SUMS"]],
+      nota: "Arquivado em 30/11/2026: a imagem na resolução original, a legenda, as três páginas da Arvor com as planilhas que elas publicam (as duas maiores comprimidas) e o texto da checagem da Justiça Eleitoral. Os logs de urna conferidos (861 arquivos, 115 MB) não foram copiados; o manifesto traz o endereço de cada um no site do TSE e o SHA-256 do arquivo baixado. O script src/investigando_mesarios.py refaz a conferência.",
+    },
+    contexto: [
+      "A imagem da publicação mostra a foto de um homem de toga e o título “Surge nova polêmica: empresa expõe que 11 mil mesários tinham IDs repetidos em secções que somam 4 milhões de votos”. A legenda resume o relatório: 11.585 números de título registrados como identificação de mesário em mais de uma seção; 7.092 repetições no 1º turno em 10.713 seções e 4.774 no 2º em 6.035; o caso de Ribeira do Pombal (BA) e Rio de Janeiro, 1.441 km e 2 minutos e 42 segundos de intervalo; ocorrências “sem explicação individualizada”; e, no fim, a explicação do TSE (erro de digitação). As hashtags são #eleicoes2026, #polemica, #flaviobolsonaro, #lula e #urnaseletronicas. Os comentários mais curtidos falam em fraude e em “mesário petista”.",
+      "O relatório da Arvor leu os logs de 497.895 seções em cada turno e contou, para cada número de 12 dígitos que aparece na mensagem “Mesário N registrado”, em quantas seções ele aparece no mesmo turno. Os números são publicados só como códigos (M-...), por causa da LGPD. O relatório também publica a lista das seções, com os votos de cada uma, e os 43 pares de seções de municípios diferentes. Uma segunda parte trata de dois pares de urnas (Teixeira de Freitas, BA, e Santa Maria de Jetibá, ES) cujos logs têm trechos idênticos.",
+      "O log de cada urna é público (resultados.tse.jus.br, arquivo log.jez de cada seção). Para esta análise foram baixados 861 logs: os das 86 seções dos 43 pares entre municípios, nos dois turnos; os de 60 seções de 30 pares do mesmo local de votação sorteados da lista da Arvor; os das 29 seções da parte sobre urnas; e os de 300 seções sorteadas ao acaso no país, nos dois turnos. O que o log registra sobre o mesário: o pedido de leitura da digital, se o número “é eleitor da seção” ou “não é eleitor da seção”, “Mesário N registrado”, as recusas (“Digitado título inválido para o registro de mesário”), e, durante o dia, cada vez que o mesário autoriza uma habilitação manual de eleitor (“Mesário N habilitou o eleitor”), com a comparação da digital. O título do eleitor comum não aparece no log: fica só o tipo de identificador usado.",
+    ],
+    alegacoes: [
+      { graficos: ["mesarios_alcance"], texto: "11.585 números de título foram registrados como mesário em mais de uma seção: 7.092 no 1º turno (10.713 seções) e 4.774 no 2º (6.035 seções).",
+        verificacao: [
+          "As contagens são do relatório e não foram refeitas nos 995 mil logs; foram conferidas por amostra. Nos 43 pares de municípios diferentes e em 30 pares do mesmo local sorteados da lista, o número listado aparece nos dois logs em todos os casos, nos horários que o relatório informa. A lista de 16.748 seções publicada pela Arvor bate com os dados do TSE seção por seção.",
+          "O relatório também diz, e a publicação não repete, onde as repetições acontecem: em 94,9% dos números do 1º turno e 93,0% do 2º, as duas seções ficam no mesmo local de votação (a mesma escola). Em 480 pares de 9.345 as seções estão em locais diferentes do mesmo município; em 36, em municípios diferentes do mesmo estado; em 7, em estados diferentes.",
+          "Nos 30 pares do mesmo local sorteados, o padrão é um só: o número é registrado na abertura numa seção (por volta das 7h30) e no encerramento na seção vizinha (por volta das 17h), ou o contrário, e não autoriza habilitação de eleitor nos dois lados. Em São Gonçalo do Piauí, as duas equipes inteiras (8 números) aparecem na abertura de uma seção e no encerramento da outra; em Jandira (SP), 6 números. No fim da votação os mesários registram presença de novo, e numa escola com várias seções a equipe de uma mesa pode fazer isso na urna da mesa ao lado. Nos 8.822 pares do mesmo local da lista da Arvor, o intervalo entre os dois registros passa de 6 horas em 42% dos casos.",
+        ],
+        resultado: "correto" },
+      { graficos: ["mesarios_zonas"], texto: "As seções envolvidas somam 4,39 milhões de votos para presidente nos dois turnos.",
+        verificacao: [
+          "A soma confere com os dados do TSE: 2.791.092 votos nas 10.713 seções do 1º turno e 1.602.448 nas 6.035 do 2º. O número, porém, é só o comparecimento dessas seções; ele não diz nada sobre os votos. No 1º turno, Flávio venceu nessas seções (1.252.409 votos contra 1.181.192 de Lula), como venceu no país. No 2º turno, Lula teve nelas 52,9% dos válidos, contra 51,8% nas demais, porque elas estão distribuídas de forma diferente pelo país.",
+          "A comparação que importa é com as seções vizinhas. Em cada zona eleitoral, a porcentagem de Lula nas seções com número repetido foi comparada com a das outras seções da mesma zona. No 1º turno, nas 1.722 zonas que têm os dois grupos, a diferença mediana é de −0,04 ponto, e as seções com repetição foram melhores para Lula em 853 zonas e piores em 869. No 2º turno, nas 1.206 zonas, a mediana é de −0,12 ponto (590 zonas melhores para Lula, 616 piores). O comparecimento também é igual: −0,13 e −0,20 ponto. O gráfico mostra a distribuição dessas diferenças, centrada em zero.",
+          "Não há mecanismo que ligue o registro de presença de um mesário aos votos: a urna só habilita eleitores da lista da própria seção (nos 115 logs dos casos, a mensagem “Eleitor não encontrado para o identificador informado” aparece 424 vezes), e o registro do mesário não habilita ninguém.",
+        ],
+        resultado: "enganoso" },
+      { texto: "Um dos casos mais chamativos: o mesmo identificador em Ribeira do Pombal (BA) e no Rio de Janeiro, 1.441 km de distância, com 2 minutos e 42 segundos de intervalo.",
+        verificacao: [
+          "Os horários conferem: o número 016892420590 foi registrado às 7h40min05s na seção 40 da zona 110 de Ribeira do Pombal e às 7h42min47s na seção 53 da zona 229 do Rio de Janeiro, no 1º turno.",
+          "No Rio, a urna registrou “Mesário 016892420590 é eleitor da seção”: o número é de um eleitor inscrito naquela seção, que registrou presença na abertura (7h42) e no encerramento (17h08) do 1º turno e nas duas pontas do 2º turno. Os dois últimos dígitos antes dos verificadores, 05, indicam que o título foi emitido na Bahia; eleitores que mudaram da Bahia para o Rio são comuns.",
+          "Na Bahia, o número aparece uma única vez, às 7h40, com “não é eleitor da seção”. Às 17h02 do mesmo dia, a mesma urna registrou o mesário 168924260590, que é o mesmo número com um “0” a mais no início e um “6” a menos no meio (1689 2426 0590 digitado como 0168 9242 0590). Esse segundo número volta a aparecer nas duas pontas do 2º turno na mesma seção. A leitura mais simples é que o mesário de Ribeira do Pombal digitou o próprio título errado de manhã, a urna aceitou (os dígitos verificadores batem por coincidência), e ele digitou certo à tarde e no 2º turno. A digital coletada na Bahia ficou gravada na urna e permite à Justiça Eleitoral confirmar quem era.",
+          "O relatório procurou, nas mesmas seções, outro número que diferisse do repetido por um dígito trocado ou por dois dígitos vizinhos invertidos, e não encontrou nenhum nos 7 pares entre estados. Não procurou o tipo de erro que de fato aparece: um dígito a mais e outro a menos.",
+        ],
+        resultado: "enganoso" },
+      { graficos: ["mesarios_pares"], texto: "Os registros “ainda não possuem explicação individualizada” (legenda); “11 mil mesários tinham IDs repetidos” (título da imagem).",
+        verificacao: [
+          "O número gravado no log é o número digitado no terminal do mesário, não a pessoa. A urna aceita qualquer sequência de 12 dígitos cujos dígitos verificadores batam, sem consultar o cadastro: num dos 43 pares, o número registrado como mesário em Petrópolis (RJ) e em Mogi Mirim (SP) é 000000000400.",
+          "Nos 43 pares de municípios diferentes, os logs dos dois turnos mostram o seguinte. Em 24 pares, um dos lados tem, no mesmo log ou no log do outro turno da mesma seção, outro mesário com número a uma ou duas edições de distância do repetido, e a cronologia é sempre a mesma: o número repetido aparece numa única digitação (abertura ou encerramento de um dia) e o número parecido aparece nas outras digitações da mesma pessoa. Em 17 desses 24 a diferença é um dígito a mais e outro a menos (quase sempre um “0” a mais no início); em 4, um dígito trocado por um vizinho no teclado (6 por 9, 6 por 8, 4 por 1). Em 1 par o número é 000000000400. Em 15 pares, de um lado o número está nos dois turnos ou é de eleitor da seção, e do outro aparece só num turno, quase sempre uma única vez, sem número parecido no log (a pessoa não digitou o número certo em nenhum momento registrado, ou trabalhou só num turno). Os 3 pares restantes são da zona eleitoral 226 de Minas Gerais (Porteirinha, Riacho dos Machados e Pai Pedro): um registro de manhã num município e outro no fim do dia no outro, 38 a 65 km e cerca de 9 horas de distância, compatível com uma pessoa que esteve nos dois lugares.",
+          "O que os logs não permitem é identificar quem digitou: isso exige a ata da mesa, o boletim de identificação do mesário e a digital gravada, como dizem o relatório e a checagem da Justiça Eleitoral. Também não permitem saber se o dono de um número votou em mais de uma seção, porque o título do eleitor não é gravado no log. O que se sabe é que cada eleitor está na lista de uma única seção, que a urna só habilita quem está na lista dela, e que o mesário que trabalha fora da sua seção vota na própria seção ou, se pediu até 28/08/2026, é transferido temporariamente para a seção em que trabalha, segundo o TSE.",
+        ],
+        resultado: "falso" },
+      { graficos: ["mesarios_dv"], texto: "O TSE atribui a repetição a erros de digitação; um número digitado errado pode corresponder ao título válido de outra pessoa.",
+        verificacao: [
+          "A explicação foi tratada como hipótese e testada nos logs. Ela prevê quatro coisas, e as quatro aparecem: (1) um dos lados do par é o dono do número, com registros nas duas pontas do dia e nos dois turnos, ou “é eleitor da seção”, e o outro lado tem uma única digitação; (2) no lado da digitação errada, o número certo da pessoa aparece em outro momento (24 dos 43 pares); (3) a urna aceita números que não são de ninguém (000000000400); (4) erros de digitação são frequentes. Nas 600 seções sorteadas, houve 746 tentativas de registro de mesário recusadas por número inválido para 2.383 registros aceitos, uma recusa a cada 3,2 registros; 4 seções (0,67%) têm, no mesmo dia, dois mesários com números a duas edições de distância, todos do tipo “um 0 a mais no início e um dígito a menos”.",
+          "Os dígitos verificadores do título (dois dígitos calculados por módulo 11, implementados no script e conferidos nos 1.265 números da amostra, todos válidos) rejeitam quase todos os erros de um dígito trocado: só 1,9% passam, e 1,7% das inversões de dois vizinhos, perto do 1,35% e 1,12% que o relatório simulou. Mas um dígito a mais e outro a menos passa em 10% dos casos, e um “0” a mais no início com um dígito a menos, em 17%. É por isso que quase todos os números errados que a urna aceitou são desse tipo.",
+          "A escala fecha. Se 0,67% das seções têm um erro aceito e corrigido no mesmo dia, são cerca de 3.300 números errados aceitos por turno no país, sem contar os que não foram corrigidos. Pela simulação do próprio relatório, 1,1% dos números errados aceitos coincidem com o número de outro mesário (129 em 11.603). Só esses dão cerca de 36 coincidências por turno espalhadas pelo país; o relatório encontrou 23 pares de municípios diferentes no 1º turno e 20 no 2º.",
+        ],
+        resultado: "correto" },
+      { texto: "Relatório, parte sobre urnas: em quatro seções (Teixeira de Freitas, BA, e Santa Maria de Jetibá, ES) a mesma urna aparece registrando votos em dois logs do mesmo turno, e a seção 175 de Teixeira de Freitas ficou com uma lacuna de 136 cômputos. (Não citado na publicação.)",
+        verificacao: [
+          "As linhas conferem. Na Bahia, 1º turno, a escola perdeu energia: o log da urna da seção 181 passa a “desconectada da rede CA” às 9h41, a urna segue na bateria e para às 12h25, com 100 votos; às 12h33 uma urna de contingência assume a seção 181 e registra os outros 163 (263 no boletim). O pacote da seção 175 traz o log dessa mesma urna da 181, que foi ligada de novo às 13h19 com a mídia de votação da seção 175, depois o log da urna 02424441 (24 votos, 13h29 a 14h19) e, às 14h24, o da urna de contingência final (112 votos). Os 136 votos da manhã da seção 175 não estão em nenhum log do pacote: estão na mídia de votação, que é de onde o boletim e o registro digital do voto são gerados. O comparecimento da seção 175 (272 de 347, 78,4%) é igual ao das outras 10 seções da escola (80,9%); o da 181, 76,5%.",
+          "No Espírito Santo, 2º turno, as urnas das seções 85 e 112 encerraram sem gerar os arquivos de resultado. A mesma urna de contingência (01758779) rodou o Recuperador de Dados para a seção 112 às 19h42 e para a 85 às 21h25, e o log dela, que já continha a cópia do log da 112, entrou nos dois pacotes. Os 308 votos da seção 85 são os 308 cômputos da urna dela (01841837) no dia 25/10; os 304 da 112, os 304 da urna 01750820. O comparecimento das duas (83,0% e 89,4%) é o dos locais delas (81,0% e 88,5%).",
+          "O relatório confere que boletim, registro digital do voto e totalização têm os mesmos votos nas 29 seções examinadas, e diz que a causa da lacuna “continua em aberto”. Os logs mostram a troca de urnas e a recuperação de dados, e os comparecimentos não indicam voto a mais nem a menos.",
+        ],
+        resultado: "correto" },
+    ],
+    analise: [
+      "O relatório da Arvor é um trabalho de contagem bem documentado: publica método, planilhas e endereços dos arquivos, e as contagens se reproduzem onde foram conferidas. O problema está em duas passagens. A primeira é a do relatório para a publicação: “11.585 números em mais de uma seção” virou “11 mil mesários tinham IDs repetidos”, e os votos das seções viraram votos em questão. A segunda é interna ao relatório: ele testou a hipótese do erro de digitação só com os erros que os dígitos verificadores quase sempre rejeitam (um dígito trocado, dois vizinhos invertidos) e concluiu que não havia número parecido nos pares entre estados. O erro que a urna de fato aceita, um dígito a mais e outro a menos, está nos logs de 24 dos 43 pares, inclusive no caso da Bahia e do Rio que a publicação destaca.",
+      "A pergunta que a publicação sugere é se alguém votou ou foi habilitado em mais de uma seção. O log do mesário não responde a isso, porque o registro de presença do mesário é um procedimento separado da habilitação do eleitor, e o título do eleitor não fica no log. O que os dados mostram é que o registro repetido não deixa marca nos votos: as seções com número repetido votaram como as vizinhas da mesma zona, nos dois turnos, e tiveram o mesmo comparecimento. Se houvesse um mecanismo de voto a mais ligado a esses registros, ele apareceria nessa comparação.",
+      "O que fica em aberto, como dizem o relatório e a checagem da Justiça Eleitoral, é a identificação de quem digitou cada número, que só a ata, o boletim de identificação do mesário e a digital gravada na urna permitem. Isso é uma conferência administrativa, e não uma dúvida sobre o resultado.",
+    ],
+    falacias: [
+      { nome: "Equívoco", original: "Equivocation", n: 31, categoria: "Falácias de ambiguidade",
+        uso: "O título da imagem diz que “11 mil mesários tinham IDs repetidos”. O relatório contou números digitados, não pessoas: o mesmo número pode ter sido digitado por duas pessoas, e é isso que os logs mostram nos pares conferidos." },
+      { nome: "Conclusão irrelevante", original: "Irrelevant Conclusion", n: 29, categoria: "Fuga ao assunto",
+        uso: "Soma os votos das seções em que houve número repetido (4,39 milhões) como se o total dissesse algo sobre os votos. O registro de presença do mesário não toca na habilitação do eleitor nem na contagem, e a votação dessas seções é igual à das vizinhas." },
+      { nome: "Amostra não representativa", original: "Unrepresentative Sample", n: 16, categoria: "Falácias indutivas",
+        uso: "Destaca o par mais distante entre os 43 (1.441 km, 2 min 42 s) sem dizer que 94,9% dos números repetidos no 1º turno e 93,0% no 2º estão em seções da mesma escola." },
+      { nome: "Apelo à ignorância", original: "Argument From Ignorance", n: 2, categoria: "Falácias de distração",
+        uso: "Apresenta como suspeita o fato de os registros “ainda não possuírem explicação individualizada”. Não saber ainda quem digitou um número não é evidência de que algo irregular aconteceu com os votos." },
+      { nome: "Falácia da exclusão", original: "Fallacy of Exclusion", n: 20, categoria: "Falácias indutivas",
+        uso: "Deixa de fora o que o próprio relatório diz: que quase todas as repetições são dentro do mesmo local de votação, que a análise “não atribui autoria, adulteração de dados ou voto a qualquer pessoa” e que os votos de boletim, registro digital e totalização conferem." },
+      { nome: "Linguagem tendenciosa", original: "Prejudicial Language", n: 8, categoria: "Apelos a motivos em vez de razões",
+        uso: "“Surge nova polêmica”, “empresa expõe” e as hashtags #polemica e #flaviobolsonaro apresentam uma contagem de números digitados como denúncia, antes de qualquer demonstração de efeito sobre votos." },
+    ],
+    respostas: [],
+  },
+  {
     id: "reels-silva-jardim-1-voto",
     titulo: "Reels “Flávio ganhou apenas 1 voto” em Silva Jardim (RJ)",
     registrado: "2026-10-29",
@@ -598,7 +695,50 @@ function invFluxoModelo(o) {
   return [l, f, 100 - l - f];
 }
 
+/* números de título repetidos nos logs das urnas (relatório da Arvor e conferência deste projeto, 30/11/2026;
+   script src/investigando_mesarios.py). Alcance: números repetidos por turno, pela tabela do relatório. */
+const INV_MES_ALCANCE = [["Seções do mesmo local de votação", 6727, 4441], ["Locais diferentes do mesmo município", 342, 313],
+  ["Municípios diferentes do mesmo estado", 20, 16], ["Estados diferentes", 3, 4]];
+/* os 43 pares de seções de municípios diferentes: o que os logs dos dois turnos mostram */
+const INV_MES_PARES = [ // rótulo curto (gráfico), rótulo de apoio, detalhe (tabela), pares
+  ["Número quase igual no mesmo log", "outro mesário, a 1 ou 2 edições", "Um dígito a mais e outro a menos (17 pares) ou um dígito trocado (4); o número repetido aparece numa só digitação e o parecido nas outras digitações da mesma pessoa", 24],
+  ["000000000400 nos dois lados", "Petrópolis (RJ) e Mogi Mirim (SP)", "Número que não é de ninguém, aceito pelos dígitos verificadores", 1],
+  ["Dono num lado; só num turno no outro", "sem número parecido no log", "De um lado o número está nos dois turnos ou é de eleitor da seção; do outro aparece só num turno, quase sempre uma vez; a pessoa não digitou o número certo em momento registrado", 15],
+  ["Mesma zona, manhã e fim do dia", "zona 226 de MG, 38 a 65 km, 9 h", "Um registro de manhã num município e outro no fim do dia no outro, intervalo compatível com uma só pessoa nos dois lugares", 3]];
+/* % dos números errados que os dígitos verificadores do título aceitam, simulado com os 1.265 números da amostra de 600 seções */
+const INV_MES_DV = [["Um dígito trocado por outro", 1.93], ["Dois dígitos vizinhos invertidos", 1.73], ["Um dígito a mais e outro a menos", 10.27], ["“0” a mais no início, um dígito a menos", 16.83]];
+/* zonas eleitorais pela diferença, em pontos, entre a % de Lula nas seções com número repetido e nas demais seções da zona */
+const INV_MES_ZONAS = [["−10 ou menos", 53, 38], ["−10 a −6", 107, 82], ["−6 a −3", 215, 166], ["−3 a −1", 275, 181], ["−1 a +1", 418, 256],
+  ["+1 a +3", 262, 185], ["+3 a +6", 197, 161], ["+6 a +10", 112, 82], ["+10 ou mais", 83, 55]];
+
 const INV_GRAFICOS = {
+  mesarios_alcance: {
+    titulo: "Onde ficam as duas seções em que o mesmo número foi registrado",
+    como: "Cada barra conta os números de título repetidos nos dois turnos somados, pela distância entre as seções, segundo a tabela do relatório da Arvor. Quase todos (11.168 de 11.866) estão em seções da mesma escola, onde a equipe de uma mesa registra presença na urna da mesa ao lado no encerramento, ou é remanejada. Os 43 pares de municípios diferentes, que a publicação destaca, são 0,4% do total.",
+    tabela: () => ({ cab: ["Alcance", "1º turno", "2º turno", "Total"], linhas: INV_MES_ALCANCE.map(([r, a, b]) => [r, fInt(a), fInt(b), fInt(a + b)]) }),
+    desenhar: el => invBarrasH(el, INV_MES_ALCANCE.map(([r, a, b], i) => ({ rot: r, sub: `${fInt(a)} no 1º turno, ${fInt(b)} no 2º`, v: a + b, cor: i ? C.outros : C.bn, txt: fInt(a + b) }))),
+  },
+  mesarios_zonas: {
+    titulo: "As seções com número repetido votaram como as vizinhas da mesma zona",
+    como: "Em cada zona eleitoral, a porcentagem de Lula nos votos válidos das seções com número repetido foi subtraída da porcentagem nas demais seções da mesma zona. As colunas contam as zonas em cada faixa de diferença. A distribuição é centrada em zero nos dois turnos: 1º turno, mediana de −0,04 ponto em 1.722 zonas; 2º turno, −0,12 ponto em 1.206 zonas. Se o registro repetido estivesse ligado a votos a mais para um candidato, as colunas estariam deslocadas para um lado.",
+    legenda: () => [[C.tinta3, "1º turno (1.722 zonas)"], [C.lula, "2º turno (1.206 zonas)"]],
+    tabela: () => ({ cab: ["Diferença (pontos de Lula)", "Zonas no 1º turno", "Zonas no 2º turno"], linhas: INV_MES_ZONAS.map(([f, a, b]) => [f, fInt(a), fInt(b)]) }),
+    desenhar: el => invColunas(el, INV_MES_ZONAS.map(z => z[0]), [{ nome: "1º turno", cor: C.tinta3, valores: INV_MES_ZONAS.map(z => z[1]) },
+      { nome: "2º turno", cor: C.lula, valores: INV_MES_ZONAS.map(z => z[2]) }],
+      { y1: 450, fmt: fInt, rotY: "zonas eleitorais", dicaCat: c => `Seções com repetição menos as demais da zona: ${c} pontos`, H: 240 }),
+  },
+  mesarios_pares: {
+    titulo: "Os 43 pares de seções de municípios diferentes: o que os logs mostram",
+    como: "Para cada par, foram lidos os logs das duas seções nos dois turnos. A primeira barra conta os pares em que o lado da digitação única tem, no mesmo log ou no log do outro turno, outro mesário com número a uma ou duas edições de distância do repetido, como 016892420590 e 168924260590 em Ribeira do Pombal. As outras barras contam os pares em que os logs não mostram o número certo da pessoa, e os três da zona 226 de Minas, em que o intervalo de 9 horas permite que uma só pessoa tenha estado nos dois lugares.",
+    tabela: () => ({ cab: ["O que os logs mostram", "Detalhe", "Pares"], linhas: INV_MES_PARES.map(([r, , d, n]) => [r, d, fInt(n)]) }),
+    desenhar: el => invBarrasH(el, INV_MES_PARES.map(([r, s, d, n], i) => ({ rot: r, sub: s, v: n, cor: [C.tinta2, C.tinta2, C.outros, C.bn][i], txt: fInt(n), dica: `<b>${esc(r)}</b><br>${esc(d)}<br>${n} pares` }))),
+  },
+  mesarios_dv: {
+    titulo: "Que erros de digitação os dígitos verificadores do título deixam passar",
+    como: "O título tem 8 dígitos sequenciais, 2 do estado e 2 verificadores calculados por módulo 11. Cada barra é a porcentagem de números errados de um tipo que passa na conferência, simulada 200 mil vezes a partir dos 1.265 números reais da amostra de 600 seções. Trocar um dígito ou inverter dois vizinhos quase nunca passa, e foi só isso que o relatório simulou. Um dígito a mais e outro a menos, o erro que aparece em 17 dos 24 pares explicados, passa em um de cada dez casos.",
+    tabela: () => ({ cab: ["Tipo de erro", "Aceito pelos dígitos verificadores"], linhas: INV_MES_DV.map(([r, p]) => [r, invP(p, 2)]) }),
+    desenhar: el => invBarrasH(el, INV_MES_DV.map(([r, p], i) => ({ rot: r, v: p, cor: i < 2 ? C.bn : C.tinta2, txt: invP(p, 1) }))),
+  },
   silvajardim_conta: {
     titulo: "Silva Jardim: de onde vêm os 985 votos que Lula e Flávio ganharam juntos",
     como: "As três primeiras barras mostram de onde podem vir votos novos para os finalistas no 2º turno: os votos dados no 1º turno aos candidatos eliminados, a diminuição de brancos e nulos e, com sinal negativo, a diminuição do número de eleitores que votaram. A soma das três (quarta barra) é igual ao que Lula e Flávio ganharam juntos (duas últimas barras). A conta fecha sem que nenhum eleitor precise ter trocado Flávio por Lula. São saldos entre os turnos: não dizem quantas pessoas fizeram cada movimento.",

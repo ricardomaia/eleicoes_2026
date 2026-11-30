@@ -14,12 +14,23 @@ um ZIP com o logd.dat e, quando houve troca de urna, o log da urna anterior em o
             recusadas ("Digitado título inválido para o registro de mesário") e pares de números parecidos
   dv        implementa os dígitos verificadores do título (módulo 11, Res. TSE 23.659/2021, art. 36) e mede,
             com os números reais dos logs, a fração de erros de cada tipo que a urna aceitaria
+  votos     para cada log das pastas dadas, conta no dia da eleição as mensagens "Eleitor foi habilitado" e
+            "O voto do eleitor foi computado", separadas por número de série da urna (um pacote de contingência
+            carrega o log de outra urna), e compara com os aptos e o comparecimento da seção nos dados do TSE
+            (secoes_2026.parquet, gerado pelos scripts de análise); grava votos_vs_aptos.csv
+  energia   imprime, de um pacote log.jez, as linhas sobre alimentação elétrica, bateria, desligamento e troca
+            de urna, com o número de série e a seção de cada urna e a contagem de votos de cada trecho
+  zonas     compara, em cada zona eleitoral, a vantagem de um candidato sobre o outro nas seções com número de
+            mesário repetido (lista da Arvor) e nas demais seções da zona; grava zonas_diferencas.csv
 
 Uso (venv de ~/dados-tse):
   python src/investigando_mesarios.py baixar <pasta_destino> <lista.txt>
   python src/investigando_mesarios.py pares <pasta_arvor> <pasta_logs> <pasta_logs_outro_turno>
   python src/investigando_mesarios.py amostra <pasta_logs>
   python src/investigando_mesarios.py dv <pasta_logs>
+  python src/investigando_mesarios.py votos <pasta_logs> [<pasta_logs> ...]
+  python src/investigando_mesarios.py energia <pacote.jez> [<pacote.jez> ...]
+  python src/investigando_mesarios.py zonas <pasta_arvor>
 
 Os resultados usados na aba estão em docs/investigando/arquivo/instagram_DgWQp38x2Bi/evidencias/.
 """
@@ -237,6 +248,156 @@ def dv(pasta: Path, n_sim: int = 200000) -> None:
         print(f"{tipo}: a urna aceitaria {100 * acc / tot:.2f}% dos números errados")
 
 
+# ---------------------------------------------------------------- votos
+RE_NOME = re.compile(r"t([12])_([a-zA-Z]{2})_(\d+)_(\d+)_(\d+)\.jez$")
+RE_SECAO = re.compile(r"Se..o Eleitoral: (\d{4})")
+SECOES_PARQUET = Path(os.environ.get("SECOES_PARQUET", Path.home() / "dados-tse" / "interim" / "secoes_2026.parquet"))
+
+
+def partes(arq: Path) -> list[tuple[str, list[str]]]:
+    """Cada arquivo de log do pacote (o logd.dat e os dos .jez aninhados), com as suas linhas."""
+    out = []
+    with zipfile.ZipFile(arq) as z:
+        for n in z.namelist():
+            b = z.read(n)
+            if n.endswith(".jez"):
+                with zipfile.ZipFile(io.BytesIO(b)) as z2:
+                    for m in z2.namelist():
+                        out.append((n + "/" + m, z2.read(m).decode("latin-1").splitlines()))
+            else:
+                out.append((n, b.decode("latin-1").splitlines()))
+    return out
+
+
+def _contagem_por_urna(arq: Path, dia: str) -> tuple[dict, dict, dict]:
+    """Votos computados e habilitações no dia, por número de série da urna, e as seções que cada urna declarou.
+    As linhas são deduplicadas pelo texto inteiro: um pacote de contingência pode trazer o mesmo trecho de log
+    duas vezes (o log é cumulativo e cada .jez aninhado é uma cópia feita num momento)."""
+    vistas: set[str] = set()
+    votos: dict[str, int] = collections.Counter()
+    habil: dict[str, int] = collections.Counter()
+    secoes: dict[str, set[str]] = collections.defaultdict(set)
+    for _, ll in partes(arq):
+        for l in ll:
+            if l in vistas:
+                continue
+            vistas.add(l)
+            p = l.split("\t")
+            if len(p) < 5:
+                continue
+            serie, msg = p[2], p[4]
+            m = RE_SECAO.match(msg)
+            if m and m.group(1) != "0000":
+                secoes[serie].add(m.group(1))
+            if not p[0].startswith(dia):
+                continue
+            if "O voto do eleitor foi computado" in msg:
+                votos[serie] += 1
+            elif "Eleitor foi habilitado" in msg:
+                habil[serie] += 1
+    return votos, habil, secoes
+
+
+def votos(*pastas: Path) -> None:
+    import pandas as pd
+    sec = pd.read_parquet(SECOES_PARQUET).set_index(["uf", "cd_mun", "zona", "secao"])
+    regs = []
+    for pasta in pastas:
+        for arq in sorted(pasta.glob("*.jez")):
+            m = RE_NOME.search(arq.name)
+            if not m:
+                print("nome fora do padrão, ignorado:", arq.name)
+                continue
+            t, uf, mun, zona, secao = m.groups()
+            v, h, s = _contagem_por_urna(arq, DIA[t])
+            da_secao = [u for u in set(v) | set(h) if f"{int(secao):04d}" in s.get(u, set())]
+            outras = [u for u in set(v) | set(h) if u not in da_secao]
+            r = sec.loc[(uf.upper(), int(mun), int(zona), int(secao))]
+            regs.append(dict(grupo=pasta.name, arquivo=arq.name, turno=int(t), uf=uf.upper(), municipio=int(mun), zona=int(zona), secao=int(secao),
+                             aptos_tse=int(r[f"aptos_{t}"]), comparecimento_tse=int(r[f"comp_{t}"]),
+                             urnas_da_secao=" ".join(sorted(da_secao)), habilitados_log=sum(h[u] for u in da_secao),
+                             votos_log=sum(v[u] for u in da_secao),
+                             urnas_de_outras_secoes=" ".join(f"{u}(s{'/'.join(sorted(s[u]))}:{v[u]})" for u in sorted(outras))))
+    df = pd.DataFrame(regs)
+    df["votos_log_menos_comparecimento"] = df.votos_log - df.comparecimento_tse
+    df["votos_log_menos_aptos"] = df.votos_log - df.aptos_tse
+    df.to_csv("votos_vs_aptos.csv", index=False)
+    print("logs:", len(df))
+    for g, d in df.groupby("grupo", sort=False):
+        print(f"{g}: n={len(d)}  votos no log = comparecimento: {(d.votos_log_menos_comparecimento == 0).sum()}  "
+              f"votos no log > aptos: {(d.votos_log_menos_aptos > 0).sum()}  "
+              f"comparecimento/aptos: mediana {(d.comparecimento_tse / d.aptos_tse).median():.3f}, máximo {(d.comparecimento_tse / d.aptos_tse).max():.3f}")
+    dif = df[df.votos_log_menos_comparecimento != 0]
+    print("\nlogs em que os votos computados não batem com o comparecimento:")
+    print(dif[["arquivo", "aptos_tse", "comparecimento_tse", "habilitados_log", "votos_log", "urnas_da_secao", "urnas_de_outras_secoes"]].to_string(index=False) if len(dif) else "  nenhum")
+
+
+# ---------------------------------------------------------------- energia
+RE_ENERGIA = re.compile(r"rede CA|Urna ligada em|desligada pela chave|Finaliza..o de aplicativo|Iniciando aplica..o - ELEI|"
+                        r"Se..o Eleitoral:|conting|Inicio do Encerramento|T.tulo digitado para encerramento|Modo de carga|"
+                        r"Urna operando com bateria|Bateria interna com carga", re.I)
+
+
+def energia(*pacotes: Path) -> None:
+    for arq in pacotes:
+        t = RE_NOME.search(arq.name).group(1)
+        print(f"===== {arq.name}")
+        for nome, ll in partes(arq):
+            print(f"--- {nome}: {len(ll)} linhas")
+            votos_urna: dict[str, list[str]] = collections.defaultdict(list)
+            for l in ll:
+                p = l.split("\t")
+                if len(p) < 5 or not p[0].startswith(DIA[t]):
+                    continue
+                if "O voto do eleitor foi computado" in p[4]:
+                    votos_urna[p[2]].append(p[0][11:])
+                elif RE_ENERGIA.search(p[4]):
+                    print(f"{p[0][11:]}  urna {p[2]}  {p[4]}")
+            for u, hs in votos_urna.items():
+                print(f"    votos computados pela urna {u} em {DIA[t]}: {len(hs)} (das {hs[0]} às {hs[-1]})")
+
+
+# ---------------------------------------------------------------- zonas
+def zonas(arvor: Path) -> None:
+    import gzip
+    import pandas as pd
+    nome = arvor / "mesarios_votos_por_secao.csv"
+    f = gzip.open(nome.with_suffix(".csv.gz"), "rt", encoding="utf-8") if not nome.exists() else open(nome, encoding="utf-8")
+    rep = {(r["turno"], r["uf"].upper(), int(r["mun"]), int(r["zona"]), int(r["secao"])) for r in csv.DictReader(f)}
+    f.close()
+    sec = pd.read_parquet(SECOES_PARQUET)
+    faixas = [-1e9, -20, -12, -6, -2, 2, 6, 12, 20, 1e9]
+    rotulos = ["−20 ou menos", "−20 a −12", "−12 a −6", "−6 a −2", "−2 a +2", "+2 a +6", "+6 a +12", "+12 a +20", "+20 ou mais"]
+    saida = []
+    for t in "12":
+        d = sec[sec[f"tem_votos_{t}"] & (sec[f"validos_{t}"] > 0)].copy()
+        d["rep"] = [(t, uf, m, z, s) in rep for uf, m, z, s in zip(d.uf, d.cd_mun, d.zona, d.secao)]
+        g = d.groupby(["uf", "cd_mun", "nm_municipio", "zona", "rep"]).agg(a=(f"a_{t}", "sum"), b=(f"b_{t}", "sum"), validos=(f"validos_{t}", "sum"),
+                                                  comp=(f"comp_{t}", "sum"), aptos=(f"aptos_{t}", "sum"), secoes=("secao", "size"))
+        g["vantagem"] = 100 * (g.a - g.b) / g.validos
+        g["comparecimento"] = 100 * g.comp / g.aptos
+        w = g.unstack("rep").dropna()
+        w = pd.DataFrame(dict(turno=int(t), secoes_com_repeticao=w[("secoes", True)], secoes_demais=w[("secoes", False)],
+                              vantagem_lula_com_repeticao=w[("vantagem", True)], vantagem_lula_demais=w[("vantagem", False)],
+                              comparecimento_com_repeticao=w[("comparecimento", True)], comparecimento_demais=w[("comparecimento", False)]),
+                         index=w.index).reset_index()
+        w["diferenca_vantagem"] = w.vantagem_lula_com_repeticao - w.vantagem_lula_demais
+        w["diferenca_comparecimento"] = w.comparecimento_com_repeticao - w.comparecimento_demais
+        saida.append(w)
+        x = w.diferenca_vantagem
+        print(f"T{t}: {len(w)} zonas (por município) com os dois grupos; vantagem de Lula sobre Flávio (pontos dos válidos) nas seções com repetição menos "
+              f"nas demais da zona: mediana {x.median():+.2f}, média {x.mean():+.2f}; favorece Lula em {(x > 0).sum()} zonas, "
+              f"Flávio em {(x < 0).sum()}, igual em {(x == 0).sum()}; comparecimento: mediana {w.diferenca_comparecimento.median():+.2f}")
+        print("   faixas:", list(zip(rotulos, pd.cut(x, faixas, labels=rotulos).value_counts().reindex(rotulos).tolist())))
+        tot = d.groupby("rep")[[f"a_{t}", f"b_{t}", f"validos_{t}", f"comp_{t}", f"aptos_{t}"]].sum()
+        for r, nome_g in [(True, "com repetição"), (False, "demais")]:
+            l = tot.loc[r]
+            print(f"   seções {nome_g}: Lula {int(l[f'a_{t}']):,} ({100 * l[f'a_{t}'] / l[f'validos_{t}']:.1f}% dos válidos), "
+                  f"Flávio {int(l[f'b_{t}']):,} ({100 * l[f'b_{t}'] / l[f'validos_{t}']:.1f}%), comparecimento {100 * l[f'comp_{t}'] / l[f'aptos_{t}']:.1f}%")
+    pd.concat(saida).to_csv("zonas_diferencas.csv", index=False, float_format="%.3f")
+
+
 if __name__ == "__main__":
+    sys.stdout.reconfigure(encoding="utf-8")  # o console do Windows é cp1252 e não tem o sinal de menos (U+2212)
     cmd, args = sys.argv[1], [Path(a) for a in sys.argv[2:]]
-    {"baixar": baixar, "pares": pares, "amostra": amostra, "dv": dv}[cmd](*args)
+    {"baixar": baixar, "pares": pares, "amostra": amostra, "dv": dv, "votos": votos, "energia": energia, "zonas": zonas}[cmd](*args)

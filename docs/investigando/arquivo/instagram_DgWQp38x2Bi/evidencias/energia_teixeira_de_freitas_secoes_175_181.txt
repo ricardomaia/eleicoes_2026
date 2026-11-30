@@ -1,0 +1,140 @@
+===== urna_t1_ba_39934_183_181.jez
+--- 022936170410202612332901ME.jez/logd.dat: 2917 linhas
+07:39:09  urna 02423907  Urna ligada em 04/10/2026 às 07:38:32
+07:39:46  urna 02423907  Modo de carga da UE - Votação
+07:39:46  urna 02423907  Seção Eleitoral: 0181
+07:39:48  urna 02423907  Bateria interna com carga plena
+07:40:20  urna 02423907  Iniciando aplicação - ELEIÇÃO OFICIAL PRIMEIRO TURNO - 1º turno
+07:40:29  urna 02423907  Finalização de aplicativo
+07:41:24  urna 02423907  Urna ligada conectada na rede CA em [243.69V] e na Bateria Interna com [14.06V/0A]
+08:11:23  urna 02423907  Urna ligada conectada na rede CA em [242.74V] e na Bateria Interna com [13.49V/1.24A]
+08:41:23  urna 02423907  Urna ligada conectada na rede CA em [238.49V] e na Bateria Interna com [14.08V/0A]
+09:11:23  urna 02423907  Urna ligada conectada na rede CA em [245.44V] e na Bateria Interna com [13.41V/1.24A]
+09:41:23  urna 02423907  Urna ligada desconectada da rede CA em [254.54V] e na Bateria Interna com [13.35V/0.81A]
+10:11:23  urna 02423907  Urna ligada desconectada da rede CA em [257.28V] e na Bateria Interna com [13.16V/0.83A]
+10:41:23  urna 02423907  Urna ligada desconectada da rede CA em [255.82V] e na Bateria Interna com [13.16V/0.76A]
+11:11:23  urna 02423907  Urna ligada desconectada da rede CA em [255.72V] e na Bateria Interna com [13.16V/0.75A]
+11:20:44  urna 02423907  Urna desligada pela chave
+11:20:44  urna 02423907  Finalização de aplicativo
+11:22:30  urna 02423907  Modo de carga da UE - Votação
+11:22:30  urna 02423907  Seção Eleitoral: 0181
+11:22:34  urna 02423907  Urna operando com bateria interna
+11:22:34  urna 02423907  Bateria interna com carga parcial
+11:23:06  urna 02423907  Iniciando aplicação - ELEIÇÃO OFICIAL PRIMEIRO TURNO - 1º turno
+11:23:15  urna 02423907  Finalização de aplicativo
+11:24:10  urna 02423907  Urna ligada desconectada da rede CA em [254.13V] e na Bateria Interna com [13.16V/0.77A]
+11:54:09  urna 02423907  Urna ligada desconectada da rede CA em [257.41V] e na Bateria Interna com [13.17V/0.82A]
+12:24:09  urna 02423907  Urna ligada desconectada da rede CA em [256.95V] e na Bateria Interna com [13.16V/0.75A]
+12:25:08  urna 02423907  Urna desligada pela chave
+12:25:09  urna 02423907  Finalização de aplicativo
+    votos computados pela urna 02423907 em 04/10/2026: 100 (das 08:06:37 às 12:23:46)
+--- logd.dat: 3885 linhas
+12:32:15  urna 02293617  Urna ligada em 04/10/2026 às 12:31:38
+12:32:40  urna 02293617  Log interno da urna de contingência validado com sucesso
+12:32:52  urna 02293617  Modo de carga da UE - Urna de contingência
+12:32:52  urna 02293617  Seção Eleitoral: 0000
+12:33:00  urna 02293617  Iniciando aplicação - ELEIÇÃO OFICIAL PRIMEIRO TURNO - 1º turno
+12:33:21  urna 02293617  Início do procedimento de contingência
+12:33:28  urna 02293617  Sincronismo de mídia - Etapa Atualização do modo de carga: OK
+12:33:28  urna 02293617  Modo de carga da UE - Votação
+12:33:30  urna 02293617  Término do processo de contingência
+12:33:32  urna 02293617  Contingência executada com sucesso
+12:34:47  urna 02293617  Urna ligada em 04/10/2026 às 12:34:10
+12:35:25  urna 02293617  Modo de carga da UE - Votação
+12:35:25  urna 02293617  Seção Eleitoral: 0181
+12:35:29  urna 02293617  Urna operando com bateria interna
+12:35:29  urna 02293617  Bateria interna com carga plena
+12:36:01  urna 02293617  Iniciando aplicação - ELEIÇÃO OFICIAL PRIMEIRO TURNO - 1º turno
+12:36:10  urna 02293617  Finalização de aplicativo
+12:37:03  urna 02293617  Urna ligada desconectada da rede CA em [0.00V] e na Bateria Interna com [13.21V/-0.75A]
+13:07:03  urna 02293617  Urna ligada conectada na rede CA em [111.52V] e na Bateria Interna com [13.78V/0A]
+13:37:03  urna 02293617  Urna ligada conectada na rede CA em [112.84V] e na Bateria Interna com [13.67V/0A]
+14:07:03  urna 02293617  Urna ligada desconectada da rede CA em [0.00V] e na Bateria Interna com [13.16V/-0.74A]
+14:37:03  urna 02293617  Urna ligada desconectada da rede CA em [0.00V] e na Bateria Interna com [13.16V/-0.75A]
+15:07:03  urna 02293617  Urna ligada desconectada da rede CA em [0.00V] e na Bateria Interna com [13.17V/-0.74A]
+15:37:03  urna 02293617  Urna ligada desconectada da rede CA em [0.00V] e na Bateria Interna com [13.16V/-0.81A]
+16:07:03  urna 02293617  Urna ligada desconectada da rede CA em [0.00V] e na Bateria Interna com [13.16V/-0.76A]
+16:37:03  urna 02293617  Urna ligada desconectada da rede CA em [0.00V] e na Bateria Interna com [13.15V/-0.81A]
+17:07:03  urna 02293617  Urna ligada desconectada da rede CA em [0.00V] e na Bateria Interna com [13.13V/-0.82A]
+17:37:03  urna 02293617  Urna ligada desconectada da rede CA em [0.00V] e na Bateria Interna com [13.10V/-0.82A]
+18:07:03  urna 02293617  Urna ligada desconectada da rede CA em [0.00V] e na Bateria Interna com [13.07V/-0.75A]
+18:18:37  urna 02293617  Título digitado para encerramento: 077128350540
+18:21:05  urna 02293617  Inicio do Encerramento
+    votos computados pela urna 02293617 em 04/10/2026: 163 (das 12:47:22 às 18:17:53)
+===== urna_t1_ba_39934_183_175.jez
+--- 024291180410202614245201ME.jez/logd.dat: 3600 linhas
+07:39:09  urna 02423907  Urna ligada em 04/10/2026 às 07:38:32
+07:39:46  urna 02423907  Modo de carga da UE - Votação
+07:39:46  urna 02423907  Seção Eleitoral: 0181
+07:39:48  urna 02423907  Bateria interna com carga plena
+07:40:20  urna 02423907  Iniciando aplicação - ELEIÇÃO OFICIAL PRIMEIRO TURNO - 1º turno
+07:40:29  urna 02423907  Finalização de aplicativo
+07:41:24  urna 02423907  Urna ligada conectada na rede CA em [243.69V] e na Bateria Interna com [14.06V/0A]
+08:11:23  urna 02423907  Urna ligada conectada na rede CA em [242.74V] e na Bateria Interna com [13.49V/1.24A]
+08:41:23  urna 02423907  Urna ligada conectada na rede CA em [238.49V] e na Bateria Interna com [14.08V/0A]
+09:11:23  urna 02423907  Urna ligada conectada na rede CA em [245.44V] e na Bateria Interna com [13.41V/1.24A]
+09:41:23  urna 02423907  Urna ligada desconectada da rede CA em [254.54V] e na Bateria Interna com [13.35V/0.81A]
+10:11:23  urna 02423907  Urna ligada desconectada da rede CA em [257.28V] e na Bateria Interna com [13.16V/0.83A]
+10:41:23  urna 02423907  Urna ligada desconectada da rede CA em [255.82V] e na Bateria Interna com [13.16V/0.76A]
+11:11:23  urna 02423907  Urna ligada desconectada da rede CA em [255.72V] e na Bateria Interna com [13.16V/0.75A]
+11:20:44  urna 02423907  Urna desligada pela chave
+11:20:44  urna 02423907  Finalização de aplicativo
+11:21:52  urna 02423907  Urna ligada em 04/10/2026 às 11:21:15
+11:22:30  urna 02423907  Modo de carga da UE - Votação
+11:22:30  urna 02423907  Seção Eleitoral: 0181
+11:22:34  urna 02423907  Urna operando com bateria interna
+11:22:34  urna 02423907  Bateria interna com carga parcial
+11:23:06  urna 02423907  Iniciando aplicação - ELEIÇÃO OFICIAL PRIMEIRO TURNO - 1º turno
+11:23:15  urna 02423907  Finalização de aplicativo
+11:24:10  urna 02423907  Urna ligada desconectada da rede CA em [254.13V] e na Bateria Interna com [13.16V/0.77A]
+11:54:09  urna 02423907  Urna ligada desconectada da rede CA em [257.41V] e na Bateria Interna com [13.17V/0.82A]
+12:24:09  urna 02423907  Urna ligada desconectada da rede CA em [256.95V] e na Bateria Interna com [13.16V/0.75A]
+12:25:08  urna 02423907  Urna desligada pela chave
+12:25:09  urna 02423907  Finalização de aplicativo
+13:19:40  urna 02423907  Urna ligada em 04/10/2026 às 13:19:03
+13:20:18  urna 02423907  Modo de carga da UE - Votação
+13:20:18  urna 02423907  Seção Eleitoral: 0181
+13:20:22  urna 02423907  Urna operando com bateria interna
+13:20:22  urna 02423907  Bateria interna com carga parcial
+13:23:49  urna 02424441  Modo de carga da UE - Votação
+13:23:49  urna 02424441  Seção Eleitoral: 0175
+13:23:53  urna 02424441  Urna operando com bateria interna
+13:23:53  urna 02424441  Bateria interna com carga parcial
+13:24:25  urna 02424441  Iniciando aplicação - ELEIÇÃO OFICIAL PRIMEIRO TURNO - 1º turno
+13:24:34  urna 02424441  Finalização de aplicativo
+13:25:27  urna 02424441  Urna ligada desconectada da rede CA em [0.00V] e na Bateria Interna com [13.19V/-0.76A]
+13:55:26  urna 02424441  Urna ligada conectada na rede CA em [237.21V] e na Bateria Interna com [13.57V/1.27A]
+14:19:51  urna 02424441  Urna desligada pela chave
+14:19:52  urna 02424441  Finalização de aplicativo
+    votos computados pela urna 02423907 em 04/10/2026: 100 (das 08:06:37 às 12:23:46)
+    votos computados pela urna 02424441 em 04/10/2026: 24 (das 13:29:47 às 14:19:31)
+--- logd.dat: 2992 linhas
+14:23:49  urna 02429118  Urna ligada em 04/10/2026 às 14:23:12
+14:24:13  urna 02429118  Log interno da urna de contingência validado com sucesso
+14:24:26  urna 02429118  Modo de carga da UE - Urna de contingência
+14:24:26  urna 02429118  Seção Eleitoral: 0000
+14:24:34  urna 02429118  Iniciando aplicação - ELEIÇÃO OFICIAL PRIMEIRO TURNO - 1º turno
+14:24:42  urna 02429118  Início do procedimento de contingência
+14:24:51  urna 02429118  Sincronismo de mídia - Etapa Atualização do modo de carga: OK
+14:24:51  urna 02429118  Modo de carga da UE - Votação
+14:24:52  urna 02429118  Término do processo de contingência
+14:24:54  urna 02429118  Contingência executada com sucesso
+14:26:05  urna 02429118  Urna ligada em 04/10/2026 às 14:25:28
+14:26:42  urna 02429118  Modo de carga da UE - Votação
+14:26:42  urna 02429118  Seção Eleitoral: 0175
+14:26:46  urna 02429118  Urna operando com bateria interna
+14:26:46  urna 02429118  Bateria interna com carga plena
+14:27:18  urna 02429118  Iniciando aplicação - ELEIÇÃO OFICIAL PRIMEIRO TURNO - 1º turno
+14:27:27  urna 02429118  Finalização de aplicativo
+14:28:21  urna 02429118  Urna ligada desconectada da rede CA em [248.35V] e na Bateria Interna com [13.16V/0.76A]
+14:58:20  urna 02429118  Urna ligada conectada na rede CA em [237.36V] e na Bateria Interna com [13.67V/0A]
+15:28:20  urna 02429118  Urna ligada conectada na rede CA em [244.78V] e na Bateria Interna com [13.48V/1.1A]
+15:58:20  urna 02429118  Urna ligada conectada na rede CA em [243.73V] e na Bateria Interna com [13.65V/0A]
+16:28:20  urna 02429118  Urna ligada conectada na rede CA em [242.82V] e na Bateria Interna com [13.56V/0A]
+16:58:20  urna 02429118  Urna ligada conectada na rede CA em [239.91V] e na Bateria Interna com [13.50V/0A]
+17:28:20  urna 02429118  Urna ligada conectada na rede CA em [237.86V] e na Bateria Interna com [13.45V/0A]
+17:58:20  urna 02429118  Urna ligada conectada na rede CA em [234.96V] e na Bateria Interna com [13.42V/0A]
+18:28:20  urna 02429118  Urna ligada conectada na rede CA em [239.63V] e na Bateria Interna com [13.39V/0A]
+18:34:03  urna 02429118  Título digitado para encerramento: 138174890507
+18:34:39  urna 02429118  Inicio do Encerramento
+    votos computados pela urna 02429118 em 04/10/2026: 112 (das 14:30:40 às 18:30:40)

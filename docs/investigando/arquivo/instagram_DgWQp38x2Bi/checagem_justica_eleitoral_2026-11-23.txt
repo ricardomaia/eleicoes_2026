@@ -1,0 +1,83 @@
+Checagem da Justiça Eleitoral (Fato ou Boato), copiada em 30/11/2026 de
+https://www.justicaeleitoral.jus.br/fato-ou-boato/checagens/2026/repeticao-de-titulo-em-logs-de-urnas-nao-comprova-existencia-de-mesarios-virtuais
+
+Repetição de título em logs de urnas não comprova existência de “mesários virtuais”
+
+Erro de digitação pode gerar número válido no processo de registro de presença de mesário; processo não está relacionado ao momento do voto
+
+Publicado em 23/11/2026 20:09 - Atualizado em 27/11/2026 14:53
+
+Um vídeo que circula nas redes sociais afirma que a repetição de números de títulos eleitorais em registros de urnas de municípios distantes comprovaria a atuação de “mesários virtuais”.
+
+A alegação é falsa. Um número digitado no equipamento, por si só, não comprova que o titular daquela inscrição esteve fisicamente na seção.
+
+Antes de iniciar a votação, todas as mesárias e todos os mesários precisam digitar o número do seu título e registrar sua biometria na urna eletrônica para registrar presença.
+
+Nesse momento, erros de digitação podem produzir números que correspondem a um título eleitoral. Mas isso não quer dizer que o mesário ou um eleitor que não esteja associado àquela seção eleitoral possa votar ali.
+
+Para esclarecer uma ocorrência, é necessário confrontar os registros da urna com a documentação dos trabalhos e, quando necessário, verificar a biometria coletada.
+
+O que é fato?
+- Ao registrar sua presença na urna, o mesário informa o número do título e tem a impressão digital coletada;
+- Um erro na digitação pode resultar em um número formalmente válido para registrar a presença do mesário;
+- A repetição desse número em equipamentos diferentes não demonstra que a mesma pessoa atuou nos dois locais ou que houve uma operação realizada por um “mesário virtual”;
+- Só podem votar as pessoas que estão formalmente registradas naquela seção eleitoral e que foram previamente identificada e tiveram os dados confirmados pelo mesário e pela urna eletrônica; e
+- Mesários não podem alterar votos ou o software da urna eletrônica; sistemas eleitorais são assinados digitalmente e lacrados em cerimônia pública antes do pleito.
+
+Conteúdo analisado
+
+O vídeo apresenta supostos registros de um mesmo título eleitoral em logs de urnas de municípios distantes, com intervalos de segundos ou minutos.
+
+O autor calcula as velocidades necessárias para o deslocamento entre os locais e conclui que, por ser impossível a presença da mesma pessoa nessas seções, parte das operações teria sido realizada pelo software, sem um mesário real.
+
+Por que é boato?
+
+A alegação parte da ideia de que todo número informado à urna corresponde, necessariamente, ao título de eleitor de quem os digitou. Isso desconsidera a possibilidade de erro ao registrar os números que compõem o documento no terminal do mesário.
+
+Conforme a explicação técnica, a urna verifica se o número informado é de um título eleitoral. Essa verificação não equivale a confirmar que a pessoa diante do equipamento é a titular daquela inscrição.
+
+Mas isso não quer dizer que o mesário ou um eleitor possa votar em qualquer lugar. Ao adentrar o local de votação, a eleitora ou eleitor são identificados, têm a biometria reconhecida ou são habilitados por ano de nascimento e só podem votar se estiverem associados àquela seção eleitoral.
+
+Como a urna funciona sem conexão com a internet ou com outras urnas, não há consulta em tempo real para verificar se o mesmo número foi digitado em outro equipamento. Assim, a repetição não permite concluir que houve atuação simultânea da mesma pessoa.
+
+O que ocorreu foi um erro de digitação do número do título de eleitor, que se repetiu em algumas localidades do país. Isso não compromete a eleição, nem pode ser considerado um indício de fraude.
+
+Além disso, tanto o número digitado equivocadamente quanto a digital do mesário ficam gravados na urna eletrônica, fato que possibilita uma eventual investigação sobre a ocorrência.
+
+Como os mesários são convocados?
+
+Os mesários são nomeados pela juíza ou pelo juiz eleitoral. A convocação é formalizada antes da eleição e informa a função a ser desempenhada, além dos dados sobre o local e a data dos trabalhos e do treinamento.
+
+O artigo 13 da Resolução TSE nº 23.751/2026 determina a publicação de edital com os nomes das pessoas que integrarão as mesas receptoras e a definição dos dias, horários e locais de atuação. Esse procedimento ocorre 60 dias antes da eleição, com prazo aberto para eventuais impugnações da lista de mesários que atuarão no pleito.
+
+O fato de a mesária ou o mesário digitar seu título correta – ou, no caso mostrado, incorretamente – para realizar alguma operação na urna eletrônica não significa que tenha atuado em mais de uma seção eleitoral ou que haja algum tipo de fraude no processo de identificação.
+
+Como se verifica quem trabalhou naquela seção?
+
+Os cartórios eleitorais mantêm as listas dos mesários convocados. Esses registros permitem verificar quem foi designado para cada local.
+
+No dia da eleição, a Ata da Mesa Receptora registra as ocorrências dos trabalhos. Ausências e substituições seguem procedimentos próprios: o artigo 125 da resolução prevê a comunicação da falta de integrantes ao juízo eleitoral, e o artigo 128 determina o registro das ocorrências em ata. Esses documentos devem ser considerados na conferência de quem efetivamente atuou na seção.
+
+Há, ainda, a biometria coletada pela urna. Quando o mesário é eleitor da própria seção e há biometria disponível, a impressão digital apresentada é comparada com a cadastrada. Quando ele não é eleitor daquela seção, a digital coletada fica armazenada e é enviada ao Tribunal Superior Eleitoral, permitindo verificar sua identidade em caso de questionamento.
+
+Assim, a identificação de quem operou a urna não depende exclusivamente do número digitado. A convocação, os documentos da seção e a biometria permitem esclarecer eventuais divergências.
+
+Documentos permitem conferir a votação
+
+Antes do início da votação, a urna imprime a zerésima, documento que demonstra a inexistência de votos registrados no equipamento. No encerramento, é emitido o Boletim de Urna (BU), com os totais de votos registrados naquela seção. Cópias são disponibilizadas à fiscalização, e uma via é afixada na entrada da seção eleitoral para consulta pública.
+
+Qualquer pessoa pode comparar os dados do BU impresso com os resultados da mesma seção publicados pelo TSE na internet. Essa conferência permite verificar se os números divulgados correspondem aos apurados pela urna. O sistema responsável pela totalização — a soma dos resultados das seções — também emite sua zerésima, em cerimônia pública realizada no TSE em cada turno.
+
+Urnas executam somente programas oficiais
+
+A urna verifica as assinaturas digitais dos programas durante a inicialização. Se houver tentativa de executar um software não autorizado ou adulterado, os mecanismos de segurança bloqueiam o funcionamento do equipamento. Além das assinaturas, os resumos digitais, conhecidos como hashes, permitem comparar os arquivos instalados nas urnas com aqueles assinados e lacrados no TSE. Uma modificação no arquivo produz um resumo diferente, permitindo identificar a alteração.
+
+Códigos-fonte passaram por inspeção
+
+Os códigos-fonte dos sistemas utilizados nas Eleições 2026 ficaram disponíveis para inspeção entre 2 de outubro de 2025 e 4 de setembro de 2026. Nesse período, foram examinados por participantes do Teste Público da Urna e por entidades fiscalizadoras.
+
+Oito instituições realizaram inspeções: Partido Verde e União Brasil, Senado Federal, Confederação Nacional do Comércio de Bens, Serviços e Turismo (CNC), Sociedade Brasileira de Computação (SBC), Conselho Nacional do Ministério Público (CNMP), Procuradoria-Geral da República (PGR) e Controladoria-Geral da União (CGU).
+
+Na Cerimônia de Assinatura Digital e Lacração, os códigos passam pela compilação, que gera os programas eleitorais. Esses programas são assinados digitalmente, lacrados e distribuídos aos Tribunais Regionais Eleitorais para a preparação das urnas.
+
+A cerimônia encerrada em 4 de setembro também contou com a participação de representantes do Conselho Federal de Engenharia e Agronomia (Confea), da Polícia Federal, do CNMP, do Conselho Federal da OAB e da Defensoria Pública da União. O Confea e a CNMP também inspecionaram os códigos-fonte já compilados e lacrados.

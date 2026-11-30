@@ -1,0 +1,31 @@
+mesmo_zip,serie_em_comum,ids_habilitaram_em_ambas,menor_intervalo_registros_utc_s,uf_a,mun_a,zona_a,secao_a,uf_b,mun_b,zona_b,secao_b,municipio_a,municipio_b,alcance,ids_em_comum,total_a,total_b,abertura_a,abertura_b,abertura_em_comum,fechamento_a,fechamento_b,fechamento_em_comum,equipes_de_quatro_invertidas,quatro_iguais_dia,quatro_iguais_abertura,ids_compartilhados,turno,gap_h
+False,False,0,34390,sp,71072,5,173,sp,71072,5,175,SÃO PAULO,SÃO PAULO,Mesmo local cadastrado,1,4,4,1,3,0,3,3,0,False,False,False,M-11A9CB2149E0,1,9.552777777777777
+False,False,0,312,df,97012,21,46,df,97012,21,48,BRASÍLIA,BRASÍLIA,Mesmo local cadastrado,1,6,5,6,5,1,4,4,0,False,False,False,M-BE240CF0908F,1,0.08666666666666667
+False,False,0,36535,ba,38490,19,216,ba,38490,19,549,SALVADOR,SALVADOR,Mesmo local cadastrado,1,5,4,5,3,0,4,4,0,False,False,False,M-52D411EE3926,1,10.14861111111111
+False,False,0,1517,df,97012,18,268,df,97012,18,281,BRASÍLIA,BRASÍLIA,Mesmo local cadastrado,1,5,6,4,4,0,5,0,0,False,False,False,M-655D5C9F3224,1,0.42138888888888887
+False,False,0,544,sp,71072,372,82,sp,71072,372,698,SÃO PAULO,SÃO PAULO,Mesmo local cadastrado,1,4,4,4,4,1,0,4,0,False,False,False,M-CF69AC6CB1AD,1,0.1511111111111111
+False,False,0,926,pr,74772,195,31,pr,74772,195,32,CAMPINA GRANDE DO SUL,CAMPINA GRANDE DO SUL,Mesmo local cadastrado,1,4,3,4,3,1,1,3,0,False,False,False,M-1DADB9CEF398,1,0.25722222222222224
+False,False,0,2346,sp,71072,320,515,sp,71072,320,519,SÃO PAULO,SÃO PAULO,Mesmo local cadastrado,1,5,4,5,4,1,4,4,0,False,False,False,M-7EB0A56FFE6A,1,0.6516666666666666
+False,False,0,1133,ba,34959,142,139,ba,34959,142,149,CRUZ DAS ALMAS,CRUZ DAS ALMAS,Mesmo local cadastrado,1,5,4,4,4,1,4,4,0,False,False,False,M-4227A0BBEBA1,1,0.31472222222222224
+False,False,0,2014,sp,70998,127,137,sp,70998,127,440,SÃO JOSÉ DOS CAMPOS,SÃO JOSÉ DOS CAMPOS,Mesmo local cadastrado,1,5,5,5,4,0,4,4,0,False,False,False,M-4C399E5890DE,1,0.5594444444444444
+False,False,0,480,ma,9431,40,2,ma,9431,40,4,TUTÓIA,TUTÓIA,Mesmo local cadastrado,1,5,6,4,6,0,4,5,1,False,False,False,M-2169B82CAE84,1,0.13333333333333333
+False,False,0,1071,pr,75353,177,594,pr,75353,177,595,CURITIBA,CURITIBA,Mesmo local cadastrado,1,5,5,3,4,1,4,4,0,False,False,False,M-9E725DD56C8C,1,0.2975
+False,False,0,33952,sp,71072,258,139,sp,71072,258,141,SÃO PAULO,SÃO PAULO,Mesmo local cadastrado,1,2,3,1,3,0,2,2,0,False,False,False,M-CFFE5518B33D,1,9.431111111111111
+False,False,0,3612,pr,75353,176,140,pr,75353,176,141,CURITIBA,CURITIBA,Mesmo local cadastrado,1,6,6,6,4,0,5,5,0,False,False,False,M-006CF728C558,1,1.0033333333333334
+False,False,0,4851,ma,7315,23,125,ma,7315,23,138,BARRA DO CORDA,BARRA DO CORDA,Mesmo local cadastrado,1,4,4,4,3,0,4,3,1,False,False,False,M-6FA212A1D427,1,1.3475
+False,False,0,32162,pr,76910,137,372,pr,76910,137,373,MARINGÁ,MARINGÁ,Mesmo local cadastrado,1,6,6,0,4,0,4,5,0,False,False,False,M-803D73F504FF,1,8.93388888888889
+False,False,0,2649,mt,91677,20,360,mt,91677,20,522,VÁRZEA GRANDE,VÁRZEA GRANDE,Mesmo local cadastrado,1,5,4,4,4,0,4,4,0,False,False,False,M-6DB5115234A4,2,0.7358333333333333
+False,False,0,1774,al,27057,22,341,al,27057,22,538,ARAPIRACA,ARAPIRACA,Mesmo local cadastrado,1,4,3,4,3,1,3,3,0,False,False,False,M-C8B14E472A41,2,0.49277777777777776
+False,False,0,1212,sp,69698,305,247,sp,69698,305,255,RIBEIRÃO PRETO,RIBEIRÃO PRETO,Mesmo local cadastrado,1,5,4,4,4,1,4,4,0,False,False,False,M-5BC6993D5144,2,0.33666666666666667
+False,False,0,35599,df,97012,9,21,df,97012,9,22,BRASÍLIA,BRASÍLIA,Mesmo local cadastrado,1,6,5,5,5,0,6,4,0,False,False,False,M-C35483D42A60,2,9.88861111111111
+False,False,0,1986,rn,18872,39,13,rn,18872,39,33,UMARIZAL,UMARIZAL,Mesmo local cadastrado,1,4,5,4,4,1,3,2,0,False,False,False,M-C06AC798FD97,2,0.5516666666666666
+False,False,0,40708,rj,60011,125,301,rj,60011,125,304,RIO DE JANEIRO,RIO DE JANEIRO,Mesmo local cadastrado,1,4,5,3,4,0,4,4,0,False,False,False,M-E96383607F90,2,11.307777777777778
+False,False,0,32346,sp,66010,304,208,sp,66010,304,222,JANDIRA,JANDIRA,Mesmo local cadastrado,6,8,6,4,3,0,4,3,0,False,False,False,M-00E6DB3979F3 | M-06D375402F12 | M-2041253F67BD | M-4AC5EDE0FD1E | M-BEC288D1AA41 | M-EF74C5DDF17C,2,8.985
+False,False,0,3479,ba,38490,17,336,ba,38490,17,580,SALVADOR,SALVADOR,Mesmo local cadastrado,1,5,4,1,4,0,4,4,0,False,False,False,M-3C818C2E9A4E,2,0.9663888888888889
+False,False,0,33159,ba,38490,14,267,ba,38490,14,345,SALVADOR,SALVADOR,Mesmo local cadastrado,1,5,6,3,5,0,0,4,0,False,False,False,M-27F595C4C729,2,9.210833333333333
+False,False,0,33548,pi,11959,30,97,pi,11959,30,98,SÃO GONÇALO DO PIAUÍ,SÃO GONÇALO DO PIAUÍ,Mesmo local cadastrado,8,8,8,4,4,0,4,4,0,True,False,False,M-1756F130EE2B | M-305A8CA1091E | M-7AA5CA5DEF71 | M-B565517A5CC6 | M-BE16DA3D477E | M-EB11159E7A74 | M-F56810F864F7 | M-F6EE07067EAC,2,9.318888888888889
+False,False,0,1293,pi,10073,32,36,pi,10073,32,76,ALTOS,ALTOS,Mesmo local cadastrado,1,5,4,4,4,1,4,4,0,False,False,False,M-DFABDD0C8906,2,0.3591666666666667
+False,False,0,33003,pr,75353,174,67,pr,75353,174,197,CURITIBA,CURITIBA,Mesmo local cadastrado,1,3,5,1,4,0,3,4,0,False,False,False,M-29460A53DB41,2,9.1675
+False,False,0,17493,mg,41238,33,120,mg,41238,33,123,BELO HORIZONTE,BELO HORIZONTE,Mesmo local cadastrado,1,6,6,6,4,0,4,4,0,False,False,False,M-56B6A25E359A,2,4.859166666666667
+False,False,0,33860,mg,44458,102,110,mg,44458,102,115,DIVINÓPOLIS,DIVINÓPOLIS,Mesmo local cadastrado,1,5,6,4,5,0,5,4,0,False,False,False,M-099E512424B8,2,9.405555555555555
+False,False,0,35399,pr,75353,176,400,pr,75353,176,405,CURITIBA,CURITIBA,Mesmo local cadastrado,2,8,6,6,0,0,6,0,0,False,False,False,M-3A9A220BB84D | M-869C8B9F693E,2,9.833055555555555

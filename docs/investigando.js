@@ -845,12 +845,12 @@ const INV_MES_PARES = [ // rótulo curto (gráfico), rótulo de apoio, detalhe (
   ["Dono num lado; só num turno no outro", "sem número parecido no log", "De um lado o número está nos dois turnos ou é de eleitor da seção; do outro aparece só num turno, quase sempre uma vez; a pessoa não digitou o número certo em momento registrado", 15],
   ["Mesma zona, manhã e fim do dia", "zona 226 de MG, 38 a 65 km, 9 h", "Um registro de manhã num município e outro no fim do dia no outro, intervalo compatível com uma só pessoa nos dois lugares", 3]];
 /* % dos números errados que os dígitos verificadores do título aceitam, simulado com os 1.265 números da amostra de 600 seções */
-const INV_QO_HABIL = [ // habilitações de eleitor nas 300 seções sorteadas do 2º turno: rótulo, % das habilitações, projeção no país
-  ["Digital do próprio eleitor reconhecida", 86.79, "111,3 milhões"],
-  ["Eleitor sem biometria no cadastro, ano de nascimento conferido", 6.15, "cerca de 7,9 milhões (6,4 a 9,6)"],
-  ["Manual: digital de um mesário registrado, não eleitor da seção", 3.59, "4,4 milhões"],
-  ["Manual: dedo que não é de nenhum mesário registrado", 2.46, "3,0 milhões"],
-  ["Manual: digital de um mesário conferido com o cadastro da seção", 1.01, "1,2 milhão"],
+const INV_QO_HABIL = [ // habilitações de eleitor nas 300 seções sorteadas do 2º turno: rótulo curto (gráfico), linha de apoio, nome completo (tabela), % das habilitações, projeção no país
+  ["Digital do eleitor reconhecida", "111,3 milhões", "Digital do próprio eleitor reconhecida", 86.79, "111,3 milhões"],
+  ["Sem biometria no cadastro", "ano de nascimento · 7,9 mi", "Eleitor sem biometria no cadastro, ano de nascimento conferido", 6.15, "cerca de 7,9 milhões (6,4 a 9,6)"],
+  ["Manual: mesário registrado", "não eleitor da seção · 4,4 mi", "Manual: digital de um mesário registrado, não eleitor da seção", 3.59, "4,4 milhões"],
+  ["Manual: dedo não registrado", "3,0 milhões", "Manual: dedo que não é de nenhum mesário registrado", 2.46, "3,0 milhões"],
+  ["Manual: mesário conferido", "eleitor da seção · 1,2 mi", "Manual: digital de um mesário conferido com o cadastro da seção", 1.01, "1,2 milhão"],
 ];
 const INV_QO_FRAG = [ // décimos da taxa de habilitação manual (BWeb, 2º turno, 497.897 seções): faixa, comparecimento menos zona (pontos), vantagem Lula − Flávio menos zona (pontos)
   ["até 2,9%", 0.26, 0.19], ["2,9 a 3,9%", 0.36, -0.23], ["3,9 a 4,6%", 0.30, -0.05], ["4,6 a 5,4%", 0.24, -0.26], ["5,4 a 6,1%", 0.11, -0.22],
@@ -871,8 +871,8 @@ const INV_GRAFICOS = {
   quem_opera_habilitacoes: {
     titulo: "Como cada eleitor foi habilitado no 2º turno, nas 300 seções sorteadas",
     como: "Cada barra é a parte das 78.037 habilitações de eleitor dos 300 logs sorteados do 2º turno, pelo que o log registrou antes de “Eleitor foi habilitado”. A projeção no país usa os 128,2 milhões de votos do 2º turno; as três barras manuais somam os 8.632.488 eleitores que o BWeb do TSE conta como habilitados sem a biometria. O vídeo junta as quatro barras de baixo (16,4 milhões) e chama as três primeiras delas de votos “pela palavra de quem estava na mesa”.",
-    tabela: () => ({ cab: ["Como a urna habilitou o eleitor", "Habilitações (%)", "No país (2º turno)"], linhas: INV_QO_HABIL.map(([r, p, n]) => [r, invP(p, 2), n]) }),
-    desenhar: el => invBarrasH(el, INV_QO_HABIL.map(([r, p, n], i) => ({ rot: r, sub: n, v: p, cor: i ? C.outros : C.tinta2, txt: invP(p, 1) }))),
+    tabela: () => ({ cab: ["Como a urna habilitou o eleitor", "Habilitações (%)", "No país (2º turno)"], linhas: INV_QO_HABIL.map(([, , r, p, n]) => [r, invP(p, 2), n]) }),
+    desenhar: el => invBarrasH(el, INV_QO_HABIL.map(([r, sub, nome, p, n], i) => ({ rot: r, sub, v: p, cor: i ? C.outros : C.tinta2, txt: invP(p, 1), dica: `<b>${esc(nome)}</b><br>${invP(p, 2)} das habilitações · ${esc(n)} no país` }))),
   },
   mesarios_alcance: {
     titulo: "Onde ficam as duas seções em que o mesmo número foi registrado",

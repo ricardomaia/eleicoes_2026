@@ -16,7 +16,7 @@
   "url": "https://www.instagram.com/reel/DgYxkXSxiRu/",
   "arquivado_em": "2026-12-01T18:33:30.355Z",
   "video": {},
-  "capa": "extraida do primeiro quadro do video com ffmpeg",
+  "capa": "quadro do video aos 9,5 s extraido com ffmpeg (a capa do Instagram nao pode ser baixada; o primeiro quadro e preto)",
   "coauthors": [
     {
       "username": "simoneantoniolli_",

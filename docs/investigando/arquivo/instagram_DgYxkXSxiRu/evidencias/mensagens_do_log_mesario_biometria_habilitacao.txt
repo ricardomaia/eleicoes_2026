@@ -1,0 +1,88 @@
+Modelos de mensagem do log de urna (dígitos trocados por #) sobre mesário, biometria, habilitação e registro.
+Contagem no dia da eleição em 300 seções sorteadas do 1º turno e 300 do 2º.
+
+ 1º turno  2º turno  mensagem
+   112695    115549  Solicita digital. Tentativa [#] de [#]
+   110784    113146  Capturada a digital. Tentativa [#] de [#]
+    86616     87852  Aguardando digitação do identificador do eleitor
+    83454     84619  Identificador do eleitor digitado pelo mesário
+    76587     78037  Eleitor foi habilitado
+    66809     67730  Tipo de habilitação do eleitor [biométrica]
+    63265     61558  Identificador digitado pelo mesário foi: (Título de eleitor)
+    16689     19443  Identificador digitado pelo mesário foi: (CPF)
+    10694     10071  Biometria coletada não é do mesário # (#)
+     5424      5664  Solicitação de dado pessoal do eleitor para habilitação manual
+     5388      5642  Solicita digital do mesário
+     5251      5533  Dado digitado confere
+     4568      4802  Ano de nascimento digitado é igual ao do cadastro
+     3306      3450  Identificador do eleitor digitado inválido
+     2977      3588  Mesário # habilitou o eleitor
+     2678      2669  Operador confirmou o registro de mesários
+     2362      2798  Biometria do mesário # encontrada nos arquivos coletados (#)
+     2400      2397  Pedido de leitura da biometria do mesário #
+     2242      2277  Mesário # registrado
+     2239      2276  Operador indagado se continua registrando mesários
+     1555      1594  Mesário # não é eleitor da seção
+     1212      1014  Digital coletada bate com uma digital gravada após o registro inicial de mesário. Não é possível associar a habilitação a um mesário.
+     1066       927  Biometria coletada não é do mesário #
+     1021       907  Capturada a digital do mesário
+     1021       907  Não encontrou digital coletada em nenhum dos arquivos, vai salvar a digital em novo arquivo.
+      756       764  Operador indagado se finaliza registro mesários
+      684       746  Eleitor não encontrado para o identificador informado
+      682       687  Operador indagado se ocorrerá registro de mesários
+      680       683  Operador encerrou ciclo de registro de mesários
+      673       669  Mesário # é eleitor da seção
+      486       501  Realizada a conferência da biometria do mesário
+      876        98  Mesário indagado se eleitor está votando
+      355       558  Biometria do mesário # encontrada em eleitores
+      431       315  Digitado título inválido para o registro de mesário
+      321       372  Operador cancelou o registro de mesários
+      380       288  Habilitação cancelada durante confirmação de dado do eleitor
+      325       330  Operador selecionou: Encerrar votação
+      338       317  Mesário indagado sobre qualidade do Boletim de Urna
+      319       326  Iniciando registro do log na MI e na ME
+      317       321  Operador indagado se todas as pessoas presentes votaram
+      306       304  Título digitado para encerramento: #
+      301       299  Registrando mesários antes da votação
+      300       300  Mesário indicou qualidade OK para Boletim de Urna
+      298       298  Gerando relatório [ELEITORES HABILITADOS BIOGRAFICAMENTE] [INÍCIO]
+      298       298  Gerando relatório [ELEITORES HABILITADOS BIOGRAFICAMENTE] [TÉRMINO]
+      295       295  Registrando mesários após a votação
+      260       232  Biometria do mesário # encontrada em eleitores (#)
+      180       164  Digital capturada não corresponde a digital do eleitor: Polegar Direito [score #], Polegar Esquerdo [score #], Indicador Direito [score #], Indicador Esquerdo [score #]
+      156       131  Mesário # já registrado
+      126       130  Solicitado ao mesário que conecte o fone de ouvido
+      126       130  Solicitado ao mesário que desconecte o fone de ouvido
+      170        86  Habilitação cancelada durante reconhecimento biométrico
+      141       109  Dado digitado não confere
+      128       117  Dado digitado está incompleto
+       74        82  Operador selecionou: Registrar mesários
+       73        69  Ano de nascimento digitado é diferente do cadastro
+       66        59  Identificador inválido para o tipo informado
+       54        63  Registrando mesários durante a votação
+       60        53  Mesário cancelou entrada dos dados
+       97        13  Mesário digitou o título para suspender o eleitor
+       76         8  Solicitado título eleitoral para suspensão do eleitor
+       41        24  Habilitação cancelada durante a captura de digital do mesário
+       52         7  Título # é válido para suspender a votação
+       52         7  Eleitor foi suspenso pelo mesário
+       46         9  Eleitor impedido - título suspenso
+       37        17  Mesário indicou reimprimir Boletim de Urna
+       45         6  Título # é inválido para suspender a votação
+       29        21  Eleitor impedido - título cancelado
+       23        16  Operador selecionou: Exibir contadores
+       20        14  Operador selecionou: Ativar áudio
+       21         1  Mesário abortou processo de suspensão
+        6        13  Operador cancelou o encerramento da votação
+        5        14  Mesário confirmou o reinício da votação
+        8         4  Mesário indagado se quer imprimir a zerésima
+        7         4  Áudio ativado pelo mesário
+        7         1  Ano de nascimento inválido
+        4         1  Limite de mesários registrados atingido. Limite máximo: #
+        2         2  O operador confirmou o reinício da urna
+        0         3  Não foi possível exibir imagem no LCD do terminal do mesário: Erro (#) exibindo imagem no microterminal.
+        1         1  Operador selecionou: Desativar áudio
+        1         1  Áudio desativado pelo mesário
+        0         1  Mesário selecionou outras opções
+        0         1  Impressora atolada. Aguardando ação do operador
+        0         1  Operador confirmou que concluiu a manutenção na impressora

@@ -1,0 +1,69 @@
+Transcrição automática (faster-whisper, modelo medium, idioma pt) do áudio de video.mp4.
+Duração do áudio: 145.4 s. Gerada em 2026-12-01 15:37.
+
+[0000.0 - 0002.0] Dia da eleição, 5 e 7 da tarde.
+[0002.0 - 0005.4] Em Bragança, no Pará, um mesário digita o número do título dele na urna.
+[0005.4 - 0009.0] Dois segundos depois, o mesmo número é digitado em outra urna, em Rio Maria.
+[0009.0 - 0011.2] 786 quilômetros dali.
+[0011.2 - 0013.3] Ninguém está em dois lugares em dois segundos.
+[0013.3 - 0015.6] Quem viu isso primeiro foi um procurador de Mato Grosso do Sul.
+[0015.6 - 0019.8] Ele achou no diário que cada urna grava de tudo que acontece nela e que o TSE publica.
+[0019.8 - 0022.8] O TSE respondeu que era erro de digitação e chamou de boato.
+[0022.8 - 0023.7] Eu fui conferir.
+[0023.7 - 0026.5] Li o diário de todas as urnas do país, dos dois turnos.
+[0026.5 - 0028.0] Mais de um milhão de arquivos.
+[0028.0 - 0029.7] E o TSE tem razão numa coisa.
+[0029.7 - 0031.1] É erro de digitação.
+[0031.1 - 0032.7] Não é uma pessoa em dois lugares.
+[0032.7 - 0035.8] É alguém, na segunda urna, que digitou o próprio número errado
+[0035.8 - 0038.0] e o erro caiu no número de outro mesário.
+[0038.0 - 0039.6] Mas olha o que essa explicação revela.
+[0039.6 - 0040.8] A urna aceitou.
+[0040.8 - 0043.5] Aceitou um número que não era de quem estava ali.
+[0043.5 - 0046.8] Casos assim, do mesmo número em dois lugares que ninguém alcança tempo,
+[0046.8 - 0049.8] foram 27 no primeiro turno e 26 no segundo.
+[0049.8 - 0052.7] Para você votar, a urna confere a sua digital com cadastro.
+[0052.7 - 0055.3] Com o mesário, que é quem opera a urna, é diferente.
+[0055.3 - 0057.9] Ela só confere se o número digitado é um número possível
+[0057.9 - 0059.9] por uma conta parecida com a do CPF.
+[0059.9 - 0061.2] Não confere-se a dele.
+[0061.2 - 0064.0] Ela aceitou até número com a sequência toda em zeros.
+[0064.0 - 0067.4] Em dois de cada três registros, o mesário não vota naquela sessão.
+[0067.4 - 0070.8] E aí, a digital dele fica só guardada, sem comparar com nada.
+[0070.8 - 0073.3] Em 38% das sessões do segundo turno,
+[0073.3 - 0075.9] ninguém da mesa teve a identidade conferida pela urna.
+[0075.9 - 0076.7] E tem mais.
+[0076.7 - 0078.9] Registrar o mesário nem é obrigatório.
+[0078.9 - 0081.6] Antes de abrir, a urna pergunta se vai haver registro de mesários.
+[0081.6 - 0083.0] O operador pode responder que não.
+[0083.0 - 0085.0] E ela abre a votação do mesmo jeito.
+[0085.0 - 0087.5] No segundo turno, 4.183 sessões
+[0087.5 - 0089.8] receberam voto antes de qualquer mesário registrado.
+[0089.8 - 0092.0] 89 passaram o dia inteiro sem nenhum.
+[0092.0 - 0093.0] Por que isso importa?
+[0093.0 - 0094.8] Porque quem opera a urna tem o poder
+[0094.8 - 0097.6] liberar o eleitor quando a digital do eleitor não é reconhecida.
+[0097.6 - 0099.7] Nessa hora, a urna pede a digital do mesário
+[0099.7 - 0101.3] para registrar quem autorizou.
+[0101.3 - 0103.6] Só que ela não exige que seja de um mesário registrado.
+[0103.6 - 0104.9] Se o dedo não for de ninguém,
+[0104.9 - 0107.8] ela guarda a digital nova e libera o eleitor do mesmo jeito.
+[0107.8 - 0109.4] Eu sortiei 400 urnas.
+[0109.4 - 0111.9] Isso aconteceu 1.268 vezes.
+[0111.9 - 0113.2] Liberou em todas.
+[0113.3 - 0114.2] Agora o tamanho.
+[0114.2 - 0115.6] De cada 100 votos do segundo turno,
+[0115.6 - 0118.2] 87 entraram pela digital do próprio eleitor.
+[0118.2 - 0119.7] Nesses, a urna é rigorosa.
+[0119.7 - 0122.0] Os outros 13, mais de 16 milhões de votos,
+[0122.0 - 0123.5] entraram sem a digital do eleitor.
+[0123.5 - 0125.0] Ou porque ele não tem digital cadastrada,
+[0125.0 - 0126.5] ou porque foi liberado pela mesa.
+[0126.5 - 0127.7] Desses 16 milhões,
+[0127.7 - 0130.9] só 2 milhões foram autorizados por um mesário que a urna conferiu.
+[0130.9 - 0132.7] Sobram cerca de 14 milhões de votos
+[0132.7 - 0134.7] que entraram pela palavra de quem estava na mesa.
+[0134.7 - 0137.3] A eleição foi decidida por 4,4 milhões.
+[0137.3 - 0139.9] 14 milhões de votos pela palavra da mesa.
+[0139.9 - 0141.2] Isso prova que houve fraude?
+[0141.2 - 0144.2] Na parte 2 eu respondo e mostro o que mais pode estar errado.

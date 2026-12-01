@@ -1,0 +1,129 @@
+
+=== 1º turno: 300 seções sorteadas, 76587 habilitações de eleitor ===
+   66804  87.23%  digital do próprio eleitor reconhecida
+    4568   5.96%  sem biometria no cadastro (ano de nascimento conferido)
+    2362   3.08%  manual: digital de mesário registrado
+    1212   1.58%  manual: dedo que não é de mesário registrado, já guardado antes no dia
+    1021   1.33%  manual: dedo que não é de mesário registrado, guardado agora
+     615   0.80%  manual: digital de mesário que é eleitor da seção
+       5   0.01%  sem tipo registrado
+intervalo de 95% (bootstrap por seção, 2.000 sorteios):
+    85.98% a  88.35%  digital do próprio eleitor reconhecida
+     1.07% a   1.62%  manual: dedo que não é de mesário registrado, guardado agora
+     1.24% a   1.98%  manual: dedo que não é de mesário registrado, já guardado antes no dia
+     0.61% a   1.01%  manual: digital de mesário que é eleitor da seção
+     2.74% a   3.44%  manual: digital de mesário registrado
+     4.89% a   7.20%  sem biometria no cadastro (ano de nascimento conferido)
+     0.00% a   0.01%  sem tipo registrado
+habilitações manuais (quatro tentativas de digital do eleitor e dado pessoal conferido): 5210 (6.80%)
+     45.3% das manuais  manual: digital de mesário registrado
+     19.6% das manuais  manual: dedo que não é de mesário registrado, guardado agora
+     23.3% das manuais  manual: dedo que não é de mesário registrado, já guardado antes no dia
+     11.8% das manuais  manual: digital de mesário que é eleitor da seção
+mesários registrados (números distintos por seção): 1194, média 3.98 por seção; 'é eleitor da seção' 362, 'não é eleitor da seção' 824 (69.5%)
+seções sem nenhum mesário 'é eleitor da seção': 91 (30.3%)
+seções sem nenhuma 'Realizada a conferência da biometria do mesário': 114 (38.0%)
+seções com habilitação de eleitor antes do primeiro registro de mesário: 4 (1.33%): t1_es_56103_0012_0062.jez (1ª habilitação 08:03:36, 1º registro 17:09:32, 4 mesários); t1_mg_41335_0319_0118.jez (1ª habilitação 08:03:02, 1º registro 17:14:10, 4 mesários); t1_pa_04154_0107_0296.jez (1ª habilitação 08:24:38, 1º registro 17:27:02, 3 mesários); t1_rs_89737_0164_0958.jez (1ª habilitação 08:01:43, 1º registro 17:01:39, 3 mesários)
+seções sem nenhum mesário registrado no dia: 0
+seções em que o operador cancelou o registro de mesários antes da primeira habilitação: 10
+habilitações canceladas depois de a urna guardar um dedo desconhecido: 0
+
+=== 2º turno: 300 seções sorteadas, 78037 habilitações de eleitor ===
+   67729  86.79%  digital do próprio eleitor reconhecida
+    4799   6.15%  sem biometria no cadastro (ano de nascimento conferido)
+    2798   3.59%  manual: digital de mesário registrado
+    1014   1.30%  manual: dedo que não é de mesário registrado, já guardado antes no dia
+     907   1.16%  manual: dedo que não é de mesário registrado, guardado agora
+     789   1.01%  manual: digital de mesário que é eleitor da seção
+       1   0.00%  sem tipo registrado
+intervalo de 95% (bootstrap por seção, 2.000 sorteios):
+    85.40% a  87.99%  digital do próprio eleitor reconhecida
+     0.90% a   1.45%  manual: dedo que não é de mesário registrado, guardado agora
+     1.06% a   1.55%  manual: dedo que não é de mesário registrado, já guardado antes no dia
+     0.78% a   1.25%  manual: digital de mesário que é eleitor da seção
+     3.18% a   4.02%  manual: digital de mesário registrado
+     4.97% a   7.52%  sem biometria no cadastro (ano de nascimento conferido)
+     0.00% a   0.00%  sem tipo registrado
+habilitações manuais (quatro tentativas de digital do eleitor e dado pessoal conferido): 5508 (7.06%)
+     50.8% das manuais  manual: digital de mesário registrado
+     16.5% das manuais  manual: dedo que não é de mesário registrado, guardado agora
+     18.4% das manuais  manual: dedo que não é de mesário registrado, já guardado antes no dia
+     14.3% das manuais  manual: digital de mesário que é eleitor da seção
+mesários registrados (números distintos por seção): 1189, média 3.96 por seção; 'é eleitor da seção' 354, 'não é eleitor da seção' 827 (70.0%)
+seções sem nenhum mesário 'é eleitor da seção': 94 (31.3%)
+seções sem nenhuma 'Realizada a conferência da biometria do mesário': 112 (37.3%)
+seções com habilitação de eleitor antes do primeiro registro de mesário: 3 (1.00%): t2_ma_09270_0063_0173.jez (1ª habilitação 08:01:34, 1º registro 17:04:10, 4 mesários); t2_pa_04839_0023_0434.jez (1ª habilitação 08:01:14, 1º registro 17:01:46, 4 mesários); t2_sp_71498_0230_0294.jez (1ª habilitação 08:01:30, 1º registro 17:02:51, 4 mesários)
+seções sem nenhum mesário registrado no dia: 0
+seções em que o operador cancelou o registro de mesários antes da primeira habilitação: 8
+habilitações canceladas depois de a urna guardar um dedo desconhecido: 0
+
+números de mesário formados só por zeros e até 5 dígitos finais: nenhum na amostra
+
+--- exemplo: registro de mesários antes da votação ---
+05:43:57 Registrando mesários antes da votação
+05:44:24 Pedido de leitura da biometria do mesário 004992742410
+05:44:30 Mesário 004992742410 não é eleitor da seção
+05:44:30 Mesário 004992742410 registrado
+05:44:30 Operador indagado se continua registrando mesários
+05:44:37 Operador confirmou o registro de mesários
+05:44:55 Pedido de leitura da biometria do mesário 006185632402
+05:45:02 Mesário 006185632402 não é eleitor da seção
+05:45:03 Mesário 006185632402 registrado
+05:45:03 Operador indagado se continua registrando mesários
+05:45:07 Operador confirmou o registro de mesários
+05:45:28 Pedido de leitura da biometria do mesário 005360192461
+05:45:37 Mesário 005360192461 não é eleitor da seção
+05:45:37 Mesário 005360192461 registrado
+05:45:37 Operador indagado se continua registrando mesários
+05:45:42 Operador confirmou o registro de mesários
+05:46:35 Pedido de leitura da biometria do mesário 008138312410
+05:46:47 Mesário 008138312410 não é eleitor da seção
+05:46:48 Mesário 008138312410 registrado
+05:46:48 Operador indagado se continua registrando mesários
+05:46:51 Operador confirmou o registro de mesários
+05:52:47 Operador indagado se finaliza registro mesários
+05:52:50 Operador encerrou ciclo de registro de mesários
+06:00:01 Urna pronta para receber votos
+06:00:01 Aguardando digitação do identificador do eleitor
+06:05:01 Identificador do eleitor digitado pelo mesário
+
+--- exemplo: eleitor sem biometria no cadastro ---
+06:06:15 Aguardando digitação do identificador do eleitor
+06:07:00 Identificador do eleitor digitado pelo mesário
+06:07:00 Identificador digitado pelo mesário foi: (Título de eleitor)
+06:07:39 Ano de nascimento digitado é diferente do cadastro
+06:08:08 Ano de nascimento digitado é igual ao do cadastro
+06:08:21 Eleitor foi habilitado
+06:08:27 Voto confirmado para [Deputado Federal]
+
+--- exemplo: habilitação manual com dedo que não é de mesário registrado ---
+07:04:34 Timeout de reconhecimento do dedo. Tentativa [3] de [4]
+07:04:48 Solicita digital. Tentativa [4] de [4]
+07:04:50 Capturada a digital. Tentativa [4] de [4]
+07:04:52 Número de tentativas de reconhecimento do dedo. Tentativa [4] de [4]
+07:04:56 Solicitação de dado pessoal do eleitor para habilitação manual
+07:05:14 Dado digitado confere
+07:05:14 Solicita digital do mesário
+07:05:22 Batimento de digitais retornou o score 3
+07:05:22 Biometria coletada não é do mesário 003250402470 (571861)
+07:05:24 Batimento de digitais retornou o score 3
+07:05:24 Biometria coletada não é do mesário 006130302453 (571861)
+07:05:25 Batimento de digitais retornou o score 5
+07:05:25 Biometria coletada não é do mesário 041175091236 (309750)
+07:05:25 Capturada a digital do mesário
+07:05:25 Não encontrou digital coletada em nenhum dos arquivos, vai salvar a digital em novo arquivo.
+07:05:51 Eleitor foi habilitado
+07:06:20 Tecla indevida pressionada
+
+--- exemplo: dado pessoal do eleitor que não confere ---
+13:23:47 Capturada a digital. Tentativa [4] de [4]
+13:23:49 Número de tentativas de reconhecimento do dedo. Tentativa [4] de [4]
+13:23:50 Solicitação de dado pessoal do eleitor para habilitação manual
+13:23:53 Dado digitado não confere
+13:23:57 Solicitação de dado pessoal do eleitor para habilitação manual
+13:24:00 Dado digitado confere
+13:24:00 Solicita digital do mesário
+13:24:04 Batimento de digitais retornou o score 6
+13:24:05 Biometria coletada não é do mesário 045609601783 (194497)
+13:24:06 Batimento de digitais retornou o score 7
+13:24:06 Biometria coletada não é do mesário 045609761740 (774432)

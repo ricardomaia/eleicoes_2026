@@ -1,0 +1,108 @@
+turno,hora,tipo,habilitacoes
+1,6,digital do eleitor,62
+1,6,manual: dedo desconhecido,2
+1,6,manual: mesário registrado,3
+1,6,sem biometria no cadastro,8
+1,7,digital do eleitor,344
+1,7,manual: dedo desconhecido,9
+1,7,manual: mesário registrado,26
+1,7,sem biometria no cadastro,27
+1,8,digital do eleitor,6427
+1,8,manual: dedo desconhecido,224
+1,8,manual: mesário registrado,414
+1,8,sem biometria no cadastro,385
+1,9,digital do eleitor,7144
+1,9,manual: dedo desconhecido,276
+1,9,manual: mesário registrado,395
+1,9,sem biometria no cadastro,446
+1,10,digital do eleitor,7747
+1,10,manual: dedo desconhecido,286
+1,10,manual: mesário registrado,372
+1,10,sem biometria no cadastro,513
+1,11,digital do eleitor,8093
+1,11,manual: dedo desconhecido,278
+1,11,manual: mesário registrado,341
+1,11,sem biometria no cadastro,486
+1,11,sem tipo,1
+1,12,digital do eleitor,7809
+1,12,manual: dedo desconhecido,257
+1,12,manual: mesário registrado,307
+1,12,sem biometria no cadastro,559
+1,12,sem tipo,1
+1,13,digital do eleitor,7657
+1,13,manual: dedo desconhecido,242
+1,13,manual: mesário registrado,269
+1,13,sem biometria no cadastro,534
+1,13,sem tipo,2
+1,14,digital do eleitor,7189
+1,14,manual: dedo desconhecido,208
+1,14,manual: mesário registrado,302
+1,14,sem biometria no cadastro,550
+1,14,sem tipo,1
+1,15,digital do eleitor,6770
+1,15,manual: dedo desconhecido,207
+1,15,manual: mesário registrado,275
+1,15,sem biometria no cadastro,491
+1,16,digital do eleitor,5785
+1,16,manual: dedo desconhecido,191
+1,16,manual: mesário registrado,226
+1,16,sem biometria no cadastro,440
+1,17,digital do eleitor,1488
+1,17,manual: dedo desconhecido,41
+1,17,manual: mesário registrado,38
+1,17,sem biometria no cadastro,114
+1,18,digital do eleitor,240
+1,18,manual: dedo desconhecido,11
+1,18,manual: mesário registrado,8
+1,18,sem biometria no cadastro,12
+1,19,digital do eleitor,49
+1,19,manual: dedo desconhecido,1
+1,19,manual: mesário registrado,1
+1,19,sem biometria no cadastro,3
+2,6,digital do eleitor,80
+2,6,manual: mesário registrado,7
+2,6,sem biometria no cadastro,4
+2,7,digital do eleitor,640
+2,7,manual: dedo desconhecido,8
+2,7,manual: mesário registrado,40
+2,7,sem biometria no cadastro,31
+2,8,digital do eleitor,11283
+2,8,manual: dedo desconhecido,306
+2,8,manual: mesário registrado,764
+2,8,sem biometria no cadastro,638
+2,8,sem tipo,1
+2,9,digital do eleitor,10551
+2,9,manual: dedo desconhecido,313
+2,9,manual: mesário registrado,664
+2,9,sem biometria no cadastro,636
+2,10,digital do eleitor,9832
+2,10,manual: dedo desconhecido,296
+2,10,manual: mesário registrado,514
+2,10,sem biometria no cadastro,700
+2,11,digital do eleitor,8564
+2,11,manual: dedo desconhecido,232
+2,11,manual: mesário registrado,402
+2,11,sem biometria no cadastro,604
+2,12,digital do eleitor,6747
+2,12,manual: dedo desconhecido,206
+2,12,manual: mesário registrado,316
+2,12,sem biometria no cadastro,541
+2,13,digital do eleitor,5940
+2,13,manual: dedo desconhecido,188
+2,13,manual: mesário registrado,243
+2,13,sem biometria no cadastro,462
+2,14,digital do eleitor,5620
+2,14,manual: dedo desconhecido,155
+2,14,manual: mesário registrado,272
+2,14,sem biometria no cadastro,449
+2,15,digital do eleitor,5121
+2,15,manual: dedo desconhecido,130
+2,15,manual: mesário registrado,222
+2,15,sem biometria no cadastro,441
+2,16,digital do eleitor,3335
+2,16,manual: dedo desconhecido,87
+2,16,manual: mesário registrado,141
+2,16,sem biometria no cadastro,291
+2,17,digital do eleitor,16
+2,17,manual: mesário registrado,2
+2,17,sem biometria no cadastro,2

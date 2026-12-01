@@ -14,6 +14,10 @@ por turno, arquivos log.jez do TSE) e mede o que o vídeo afirma:
                 registrados, quantos "são eleitores da seção", se houve conferência da biometria do
                 mesário, se houve voto antes do primeiro registro e se o operador cancelou o registro.
                 Grava habilitacoes_por_tipo.txt, secoes.csv e um sorteio (bootstrap) das porcentagens.
+  fragilidade   mede, nos 600 logs, quantos eleitores cada dedo desconhecido liberou por seção e a hora do dia
+                de cada tipo de habilitação, e, nas 499 mil seções do BWeb do 2º turno, se a taxa de habilitação
+                manual acompanha um comparecimento maior do que o das outras seções da mesma zona (a marca
+                que votos dados por eleitores ausentes deixariam) ou uma vantagem diferente entre os candidatos
   bweb          cruza, seção por seção, a contagem de habilitações manuais do log com o campo
                 QT_ELEI_BIOM_SEM_HABILITACAO do BWeb do 2º turno, e soma o campo no país
                 (precisa de pandas: usar o venv de ~/dados-tse)
@@ -22,6 +26,7 @@ Uso:
   python src/investigando_quem_opera.py mensagens <pasta_logs> <saida.txt>
   python src/investigando_quem_opera.py habilitacoes <pasta_logs> <pasta_saida>
   python src/investigando_quem_opera.py bweb <pasta_bweb_2t> <pasta_saida>/secoes.csv <saida.csv>
+  python src/investigando_quem_opera.py fragilidade <pasta_logs> <pasta_bweb_2t> <secoes_2026.parquet> <pasta_saida>
 
 Os resultados usados na aba estão em docs/investigando/arquivo/instagram_DgYxkXSxiRu/evidencias/.
 """
@@ -282,6 +287,133 @@ def bweb(pasta_zips: Path, secoes_csv: Path, saida: Path) -> None:
     print(out[out.biom_sem_habilitacao_bweb != out.manuais_log].to_string())
 
 
+def fragilidade(pasta_logs: Path, pasta_zips: Path, parquet: Path, saida: Path) -> None:
+    """Mede o que cercaria o cenário "alguém na mesa habilita eleitores ausentes e vota por eles":
+    nos 600 logs, quantos eleitores cada dedo desconhecido liberou por seção e a hora do dia de cada tipo
+    de habilitação; nas 499 mil seções do BWeb do 2º turno, se a taxa de habilitação manual acompanha um
+    comparecimento maior do que o das outras seções da mesma zona e uma vantagem diferente entre os
+    candidatos. Grava fragilidade_por_secao.csv, fragilidade_hora_do_dia.csv e fragilidade_bweb_decis.csv."""
+    import glob
+    import io
+    import zipfile
+
+    import pandas as pd
+
+    saida.mkdir(parents=True, exist_ok=True)
+    linhas_sec = []
+    horas: dict[tuple, int] = collections.Counter()
+    for arq in sorted(pasta_logs.glob("t*.jez")):
+        turno = arq.name[1]
+        ev = eventos_do_dia(arq, DIA[turno])
+        tipo = None
+        conc = None
+        novos = autoriz_desc = manuais = total = ja_votou = 0
+        ult_hora_desc = ""
+        for hora, msg in ev:
+            if "Tipo de habilita" in msg:
+                tipo = "digital do eleitor" if "biom" in msg else "outro"
+            elif "dado pessoal do eleitor para habilita" in msg:
+                tipo = "manual"
+            elif "igual ao do cadastro" in msg and tipo is None:
+                tipo = "sem biometria no cadastro"
+            elif "encontrada nos arquivos coletados" in msg or "encontrada em eleitores" in msg:
+                conc = "manual: mesário registrado"
+            elif "bate com uma digital gravada ap" in msg:
+                conc = "manual: dedo desconhecido"
+            elif "vai salvar a digital em novo arquivo" in msg:
+                conc = "manual: dedo desconhecido"
+                novos += 1
+            elif "O eleitor identificado j" in msg and "votou" in msg:
+                ja_votou += 1
+            elif "Eleitor foi habilitado" in msg:
+                total += 1
+                if tipo == "manual":
+                    manuais += 1
+                    k = conc or "manual: sem resultado"
+                    if k == "manual: dedo desconhecido":
+                        autoriz_desc += 1
+                        ult_hora_desc = hora
+                else:
+                    k = tipo or "sem tipo"
+                horas[(turno, int(hora[:2]), k)] += 1
+                tipo = conc = None
+            elif "Habilita" in msg and "cancelada" in msg:
+                tipo = conc = None
+        linhas_sec.append({"arquivo": arq.name, "turno": turno, "habilitacoes": total, "manuais": manuais,
+                           "dedos_desconhecidos_guardados": novos, "autorizacoes_por_dedo_desconhecido": autoriz_desc,
+                           "autorizacoes_por_dedo_guardado": autoriz_desc / novos if novos else 0,
+                           "ultima_autorizacao_dedo_desconhecido": ult_hora_desc, "eleitor_ja_votou": ja_votou})
+    sec = pd.DataFrame(linhas_sec)
+    sec.to_csv(saida / "fragilidade_por_secao.csv", index=False)
+    h = pd.DataFrame([{"turno": t, "hora": hh, "tipo": k, "habilitacoes": n} for (t, hh, k), n in sorted(horas.items())])
+    h.to_csv(saida / "fragilidade_hora_do_dia.csv", index=False)
+    print("=== dedos desconhecidos por seção (600 logs) ===")
+    for t in ("1", "2"):
+        s = sec[sec.turno == t]
+        a = s.autorizacoes_por_dedo_desconhecido
+        print(f"{t}º turno: seções com 0: {(a == 0).sum()}, 1-4: {((a >= 1) & (a <= 4)).sum()}, 5-9: {((a >= 5) & (a <= 9)).sum()}, "
+              f"10-19: {((a >= 10) & (a <= 19)).sum()}, 20+: {(a >= 20).sum()}; máximo {a.max()} ({s.loc[a.idxmax(), 'arquivo']}, "
+              f"{s.loc[a.idxmax(), 'dedos_desconhecidos_guardados']} dedos, {s.loc[a.idxmax(), 'habilitacoes']} habilitações); "
+              f"dedos guardados por seção: média {s.dedos_desconhecidos_guardados.mean():.2f}, máximo {s.dedos_desconhecidos_guardados.max()}; "
+              f"autorizações por dedo guardado: média {(a.sum() / s.dedos_desconhecidos_guardados.sum()):.2f}")
+    print("\n=== hora do dia (% das habilitações de cada tipo, 2º turno) ===")
+    h2 = h[h.turno == "2"].pivot_table(index="hora", columns="tipo", values="habilitacoes", aggfunc="sum").fillna(0)
+    pct = (100 * h2 / h2.sum()).round(1)
+    print(pct.to_string())
+    tarde = h2.loc[h2.index >= 16].sum() / h2.sum() * 100
+    print("parte depois das 16h:", tarde.round(1).to_dict())
+
+    # BWeb nacional
+    cols = ["SG_UF", "CD_MUNICIPIO", "NR_ZONA", "NR_SECAO", "QT_COMPARECIMENTO", "QT_ELEI_BIOM_SEM_HABILITACAO"]
+    partes_bw = []
+    for z in sorted(glob.glob(str(pasta_zips / "*.zip"))):
+        with zipfile.ZipFile(z) as zf:
+            nome = [x for x in zf.namelist() if x.endswith(".csv")][0]
+            df = pd.read_csv(io.BytesIO(zf.read(nome)), sep=";", encoding="latin-1", usecols=cols, dtype={"QT_ELEI_BIOM_SEM_HABILITACAO": str})
+        df = df.drop_duplicates(["SG_UF", "CD_MUNICIPIO", "NR_ZONA", "NR_SECAO"])
+        df["manual"] = pd.to_numeric(df["QT_ELEI_BIOM_SEM_HABILITACAO"], errors="coerce").fillna(0).astype(int)
+        partes_bw.append(df[["SG_UF", "CD_MUNICIPIO", "NR_ZONA", "NR_SECAO", "QT_COMPARECIMENTO", "manual"]])
+    bw = pd.concat(partes_bw)
+    bw.columns = ["uf", "cd_mun", "zona", "secao", "comp_bweb", "manual"]
+    sc = pd.read_parquet(parquet, columns=["uf", "cd_mun", "zona", "secao", "aptos_2", "comp_2", "a_2", "b_2", "validos_2", "exterior"])
+    sc = sc[(sc.exterior == 0) | (sc.exterior == False)]  # noqa: E712
+    for c in ("cd_mun", "zona", "secao"):
+        sc[c] = sc[c].astype(int)
+        bw[c] = bw[c].astype(int)
+    d = sc.merge(bw, on=["uf", "cd_mun", "zona", "secao"], how="inner")
+    d = d[(d.aptos_2 > 0) & (d.comp_2 > 0) & (d.validos_2 > 0)].copy()
+    d["taxa_manual"] = 100 * d.manual / d.comp_2
+    d["comparecimento"] = 100 * d.comp_2 / d.aptos_2
+    d["vantagem"] = 100 * (d.a_2 - d.b_2) / d.validos_2
+    g = d.groupby(["uf", "cd_mun", "zona"])
+    for v in ("comparecimento", "vantagem", "taxa_manual"):
+        soma, n = g[v].transform("sum"), g[v].transform("count")
+        d[v + "_zona"] = (soma - d[v]) / (n - 1)
+    d = d[g["comparecimento"].transform("count") >= 2].copy()
+    d["res_comp"] = d.comparecimento - d.comparecimento_zona
+    d["res_vant"] = d.vantagem - d.vantagem_zona
+    d["res_manual"] = d.taxa_manual - d.taxa_manual_zona
+    d["decil"] = pd.qcut(d.taxa_manual.rank(method="first"), 10, labels=False) + 1
+    dec = d.groupby("decil").agg(secoes=("taxa_manual", "size"), taxa_manual_min=("taxa_manual", "min"), taxa_manual_max=("taxa_manual", "max"),
+                                 taxa_manual_media=("taxa_manual", "mean"), comparecimento=("comparecimento", "mean"),
+                                 comparecimento_menos_zona=("res_comp", "mean"), vantagem_menos_zona=("res_vant", "mean")).round(2)
+    faixas = [("todas", d), ("taxa manual acima de 20%", d[d.taxa_manual >= 20]), ("taxa manual acima de 30%", d[d.taxa_manual >= 30]),
+              ("taxa manual acima de 50%", d[d.taxa_manual >= 50]), ("taxa manual 10 pontos acima da zona", d[d.res_manual >= 10]), ("decil 10 (taxa manual acima de 11,8%)", d[d.decil == 10])]
+    extra = pd.DataFrame([{"faixa": r, "secoes": len(x), "taxa_manual_media": x.taxa_manual.mean(), "comparecimento": x.comparecimento.mean(),
+                           "comparecimento_menos_zona": x.res_comp.mean(), "vantagem_menos_zona": x.res_vant.mean(),
+                           "mediana_comparecimento_menos_zona": x.res_comp.median(),
+                           "votos_a_mais_se_comparecimento_fosse_o_da_zona": (x.res_comp / 100 * x.aptos_2).sum(),
+                           "votos_de_vantagem_a_mais_que_a_zona": (x.res_vant / 100 * x.validos_2).sum()} for r, x in faixas]).round(2)
+    dec.to_csv(saida / "fragilidade_bweb_decis.csv")
+    extra.to_csv(saida / "fragilidade_bweb_faixas.csv", index=False)
+    print(f"\n=== BWeb 2º turno: {len(d)} seções com zona de 2 ou mais seções ===")
+    print(dec.to_string())
+    print(extra.to_string())
+    print("correlação (Spearman) da taxa manual com: comparecimento menos zona", round(d.taxa_manual.corr(d.res_comp, method="spearman"), 3),
+          "; vantagem menos zona", round(d.taxa_manual.corr(d.res_vant, method="spearman"), 3))
+    print("correlação dentro da zona (taxa manual menos zona x comparecimento menos zona):", round(d.res_manual.corr(d.res_comp, method="spearman"), 3),
+          "; x vantagem menos zona:", round(d.res_manual.corr(d.res_vant, method="spearman"), 3))
+
 if __name__ == "__main__":
     cmd, args = sys.argv[1], [Path(a) for a in sys.argv[2:]]
-    {"mensagens": mensagens, "habilitacoes": habilitacoes, "bweb": bweb}[cmd](*args)
+    {"mensagens": mensagens, "habilitacoes": habilitacoes, "bweb": bweb, "fragilidade": fragilidade}[cmd](*args)

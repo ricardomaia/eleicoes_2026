@@ -1,0 +1,7 @@
+faixa,secoes,taxa_manual_media,comparecimento,comparecimento_menos_zona,vantagem_menos_zona,mediana_comparecimento_menos_zona,votos_a_mais_se_comparecimento_fosse_o_da_zona,votos_de_vantagem_a_mais_que_a_zona
+todas,497897,6.9,81.01,-0.0,0.0,0.22,-41136.84,-299559.76
+taxa manual acima de 20%,4154,24.77,80.74,-0.49,2.5,-0.08,-6586.34,16398.75
+taxa manual acima de 30%,350,47.04,81.27,-0.23,1.93,0.03,-284.22,919.36
+taxa manual acima de 50%,97,80.14,81.4,-0.35,0.55,-0.42,-130.64,-59.42
+taxa manual 10 pontos acima da zona,4095,23.33,79.61,-1.24,2.51,-0.77,-15852.7,13420.14
+"decil 10 (taxa manual acima de 11,8%)",49790,15.21,80.52,-0.53,0.89,-0.3,-92225.37,54369.51

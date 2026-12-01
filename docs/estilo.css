@@ -454,3 +454,25 @@ code { font-family: var(--f-numero); font-size: .9em; background: var(--fundo); 
 .inv-legenda li { display: grid; grid-template-columns: 15em minmax(0, 1fr); gap: 4px 12px; align-items: baseline; }
 .inv-legenda .pill { justify-self: start; }
 @media (max-width: 560px) { .inv-legenda li { grid-template-columns: minmax(0, 1fr); } }
+
+/* Propostas de melhoria */
+.etq { display: inline-block; font-family: var(--f-numero); font-size: 12px; letter-spacing: .02em; border: 1px solid var(--linha-forte); border-radius: 999px; padding: 2px 9px; color: var(--tinta-2); white-space: nowrap; }
+.etq.medido { border-color: var(--tinta); color: var(--tinta); font-weight: 500; }
+.simples li > .etq { margin-right: 6px; }
+.prop-conteudo { display: grid; gap: 36px; }
+.prop-tabela td { vertical-align: top; }
+.prop-tabela td:nth-child(2) { min-width: 22ch; }
+.prop-area { display: grid; gap: 14px; }
+.prop-area + .prop-area { border-top: 2px solid var(--linha-forte); padding-top: 28px; }
+.prop-area > h3 { font-size: 22px; font-weight: 700; font-stretch: 90%; }
+.prop-intro { color: var(--tinta-2); }
+.prop-item { background: var(--papel); border: 1px solid var(--linha); border-radius: var(--raio); padding: 16px 18px; display: grid; gap: 10px; scroll-margin-top: 64px; }
+.prop-cab { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 6px 14px; }
+.prop-cab h4 { flex: 1 1 32ch; font-size: 17px; font-weight: 700; }
+.prop-num { font-family: var(--f-numero); color: var(--tinta-3); font-weight: 500; margin-right: 4px; }
+.prop-campos { display: grid; grid-template-columns: 12em minmax(0, 1fr); gap: 8px 16px; margin: 0; }
+.prop-campos dt { font-size: 13px; font-weight: 700; color: var(--tinta-2); padding-top: 2px; }
+.prop-campos dd { margin: 0; display: grid; gap: 6px; font-size: 15px; }
+.prop-campos ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+@media (max-width: 640px) { .prop-campos { grid-template-columns: minmax(0, 1fr); gap: 2px; } .prop-campos dd { margin-bottom: 8px; } }
+.rodape-fontes a { font-weight: 700; }

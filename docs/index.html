@@ -8,7 +8,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,500..800&family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
-<link rel="stylesheet" href="estilo.css?v=12">
+<link rel="stylesheet" href="estilo.css?v=13">
 </head>
 <body>
 
@@ -34,7 +34,7 @@
     <button role="tab" id="aba-anomalias" aria-controls="anomalias" aria-selected="false">Pontos fora da curva</button>
     <button role="tab" id="aba-historico" aria-controls="historico" aria-selected="false">2018 · 2022 · 2026</button>
     <button role="tab" id="aba-investigando" aria-controls="investigando" aria-selected="false">Investigando</button>
-    <button role="tab" id="aba-fontes" aria-controls="fontes" aria-selected="false">Fontes e limites</button>
+    <button role="tab" id="aba-propostas" aria-controls="propostas" aria-selected="false">Propostas de melhoria</button>
   </div>
   <div class="limite abas-movel">
     <label for="abas-select">Seção</label>
@@ -400,6 +400,20 @@
   <div id="inv-casos" class="inv-casos"></div>
 </section>
 
+<!-- ======================= PROPOSTAS ======================= -->
+<section class="painel" id="propostas" role="tabpanel" aria-labelledby="aba-propostas" hidden>
+  <header><h2>Propostas de melhoria</h2><p class="pergunta">O que os casos investigados neste painel e os testes públicos de segurança da urna mostram que pode melhorar no processo eleitoral, e quanto cada mudança custaria.</p></header>
+  <div class="simples"><h3>Como ler as propostas</h3>
+    <ul>
+      <li><span class="etq medido">Medido neste painel</span> A fragilidade apareceu nos arquivos do TSE quando este painel analisou um caso da aba <a href="#investigando">Investigando</a>. Cada proposta cita o número e o caso.</li>
+      <li><span class="etq agenda">Agenda de testes</span> A fragilidade vem do dossiê de segurança da urna e do roteiro de testes que o autor deste painel escreveu em outubro de 2026, a partir dos relatórios públicos dos Testes Públicos de Segurança (TPS) do TSE, das auditorias de código-fonte de USP, Unicamp e UFPE em 2022 e da literatura. Este painel não a mediu; a proposta é testá-la.</li>
+      <li><b>Fragilidade não é fraude.</b> Uma fragilidade é um ponto em que o processo depende de pessoas e de papel em vez de uma conferência automática, ou em que falta um teste ou um dado público. Nos casos analisados, nenhuma das fragilidades medidas deixou marca nos votos de nenhum dos candidatos.</li>
+      <li><b>Custo.</b> Cada proposta diz quem pode adotá-la e o que ela custaria, inclusive quando ela cria outro risco.</li>
+    </ul>
+  </div>
+  <div id="prop-conteudo" class="prop-conteudo"></div>
+</section>
+
 <!-- ======================= FONTES ======================= -->
 <section class="painel" id="fontes" role="tabpanel" aria-labelledby="aba-fontes" hidden>
   <header><h2>Fontes, verificações e limites</h2><p class="pergunta">De onde vêm os dados, como foram conferidos e o que esta análise não consegue responder.</p></header>
@@ -458,6 +472,7 @@
 
 <footer class="rodape gutter">
   <div class="limite">
+    <p class="rodape-fontes"><a href="#fontes">Fontes, verificações e limites</a>: de onde vêm os dados, como este painel os conferiu, o que esta análise não responde e como reproduzir.</p>
     <p>Análise estatística independente feita com dados públicos do Tribunal Superior Eleitoral e do IBGE. Não é uma publicação oficial do TSE.</p>
     <p>Conteúdo sob licença <a href="https://creativecommons.org/licenses/by/4.0/deed.pt-br">Creative Commons Atribuição 4.0 (CC BY 4.0)</a>: pode ser copiado, adaptado e redistribuído, inclusive para fins comerciais, desde que com crédito ao autor e link para o repositório. Dados de origem: TSE (CC BY) e IBGE.</p>
     <p>Legenda de natureza dos números: <span class="natureza oficial">Dado oficial</span> contagem publicada, sem modelo · <span class="natureza estimativa">Estimativa</span> resultado de modelo estatístico · <span class="natureza simulacao">Simulação</span> cenários hipotéticos.</p>
@@ -469,6 +484,7 @@
 <script src="mapa.js?v=9"></script>
 <script src="estudo.js?v=10"></script>
 <script src="investigando.js?v=22"></script>
-<script src="app.js?v=9"></script>
+<script src="propostas.js?v=1"></script>
+<script src="app.js?v=10"></script>
 </body>
 </html>

@@ -74,7 +74,10 @@ function corCat(cod) {
 const matriz = (ano, nivel, origens = "base") => D.matrizes.filter(m => m.ano === ano && m.nivel === nivel && m.origens === origens);
 
 /* ---------------- abas ---------------- */
-const ABAS = ["resumo", "contas", "mapa", "comparecimento", "transferencias", "migracao", "legislativo", "anomalias", "historico", "investigando", "fontes"];
+// "fontes" não tem botão na barra de abas: abre pelo link do rodapé e aparece no seletor das telas estreitas
+const ABAS = ["resumo", "contas", "mapa", "comparecimento", "transferencias", "migracao", "legislativo", "anomalias", "historico", "investigando", "propostas", "fontes"];
+const ROTULO_SEM_BOTAO = { fontes: "Fontes e limites" };
+const ABAS_BARRA = ABAS.filter(a => document.getElementById("aba-" + a));
 const renderizar = {}, feitos = new Set();
 let abaAtual = "resumo";
 function abrir(id, foco = false) {
@@ -83,23 +86,23 @@ function abrir(id, foco = false) {
   ABAS.forEach(a => {
     $("#" + a).hidden = a !== id;
     const b = $("#aba-" + a);
-    b.setAttribute("aria-selected", String(a === id)); b.tabIndex = a === id ? 0 : -1;
+    if (b) { b.setAttribute("aria-selected", String(a === id)); b.tabIndex = a === id || (!ABAS_BARRA.includes(id) && a === ABAS_BARRA[0]) ? 0 : -1; }
   });
-  if (foco) $("#aba-" + id).focus();
+  if (foco && $("#aba-" + id)) $("#aba-" + id).focus();
   $("#abas-select").value = id;
   try { history.replaceState(null, "", "#" + id); } catch (e) { /* sem histórico */ }
   if (renderizar[id]) { renderizar[id](); feitos.add(id); }
   esconderDica();
 }
 // seletor de seção para telas estreitas: mesmas opções e mesmos nomes das abas
-$("#abas-select").innerHTML = ABAS.map(a => `<option value="${a}">${$("#aba-" + a).textContent}</option>`).join("");
+$("#abas-select").innerHTML = ABAS.map(a => `<option value="${a}">${$("#aba-" + a) ? $("#aba-" + a).textContent : ROTULO_SEM_BOTAO[a]}</option>`).join("");
 $("#abas-select").addEventListener("change", e => { abrir(e.target.value); window.scrollTo({ top: 0 }); });
 document.querySelectorAll("#abas button").forEach(b => {
   b.addEventListener("click", () => abrir(b.getAttribute("aria-controls")));
   b.addEventListener("keydown", e => {
-    const i = ABAS.indexOf(abaAtual);
-    if (e.key === "ArrowRight") abrir(ABAS[(i + 1) % ABAS.length], true);
-    if (e.key === "ArrowLeft") abrir(ABAS[(i - 1 + ABAS.length) % ABAS.length], true);
+    const i = ABAS_BARRA.indexOf(b.getAttribute("aria-controls")), n = ABAS_BARRA.length;
+    if (e.key === "ArrowRight") abrir(ABAS_BARRA[(i + 1) % n], true);
+    if (e.key === "ArrowLeft") abrir(ABAS_BARRA[(i - 1 + n) % n], true);
   });
 });
 document.addEventListener("click", e => {
@@ -842,6 +845,7 @@ renderizar.anomalias = function () {
 
 /* ---------------- INVESTIGANDO (investigando.js) ---------------- */
 renderizar.investigando = function () { invMontar(); };
+renderizar.propostas = function () { propMontar(); };
 
 /* ---------------- HISTÓRICO ---------------- */
 renderizar.historico = function () {

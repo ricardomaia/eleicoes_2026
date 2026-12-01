@@ -385,7 +385,15 @@
   <div class="simples"><h3>Como cada caso é registrado</h3>
     <ul>
       <li><b>Publicações:</b> link, autor e data e hora de publicação. Uma cópia de cada publicação (texto, imagens ou vídeo) fica guardada neste site, com código SHA-256, para o caso de o original ser apagado.</li>
-      <li><b>Alegações:</b> cada afirmação é conferida com os arquivos do TSE descritos em "Fontes e limites" e recebe um resultado: <span class="pill ok">Correto</span> <span class="pill parcial">Enganoso</span> (número correto, conclusão que não decorre dele) <span class="pill nao">Falso</span> <span class="pill indet">Não verificado</span> <span class="pill indet">Sem indício nos dados</span> (hipótese levantada pela denúncia, testada nos dados, sem marca que a sustente).</li>
+      <li><b>Alegações:</b> este painel confere cada afirmação com os arquivos do TSE descritos em <a href="#fontes">Fontes e limites</a> e dá a ela um destes resultados:
+        <ul class="inv-legenda">
+          <li><span class="pill ok">Correto</span> <span>o número ou o fato confere com os dados.</span></li>
+          <li><span class="pill parcial">Enganoso</span> <span>o número está correto, mas a conclusão que a publicação tira dele não decorre dele.</span></li>
+          <li><span class="pill nao">Falso</span> <span>o número ou o fato não confere com os dados.</span></li>
+          <li><span class="pill indet">Não verificado</span> <span>a afirmação não se confere com dados eleitorais: opinião, contexto político ou o voto de cada pessoa, que é secreto.</span></li>
+          <li><span class="pill indet">Sem evidência apresentada</span> <span>a publicação afirma um resultado sem mostrar o dado ou o cálculo que o sustenta.</span></li>
+          <li><span class="pill indet">Sem indício nos dados</span> <span>a publicação levanta uma hipótese; este painel a testou nos dados e não encontrou marca dela.</span></li>
+        </ul></li>
       <li><b>Falácias:</b> erros de raciocínio identificados segundo o <a href="https://fallacies.ca/">guia de falácias lógicas de Stephen Downes</a>, com a explicação de como cada uma aparece no texto. Apontar uma falácia mostra que o argumento não sustenta a conclusão; a conclusão é avaliada pelos dados.</li>
     </ul>
   </div>
